@@ -17,6 +17,8 @@ header('Access-Control-Allow-Origin:*');
 header('Access-Control-Allow-Methods:*');
 // 响应头设置
 header('Access-Control-Allow-Headers:*');
+
+
 error_reporting(0);
 
 class AuthController extends RestBaseController
