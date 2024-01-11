@@ -1,0 +1,596 @@
+<include file="public@header"/></head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="{:url('index')}">列表</a></li>
+        <li><a href="{:url('add')}">添加</a></li>
+    </ul>
+
+    <form class="well form-inline margin-top-20 layui-form ajax-form w-form-search" method="get" autocomplete="off"
+          action="{:url('index',array('params'=>$params))}">
+
+        关键字：
+        <div class="form-group layui-form">
+            <div class="layui-form-item" style="margin-bottom: 0 !important;">
+                <div class="col-md-12">
+                    <div class="layui-inline">
+                        <input type="text" class="form-control post-params" name="name" style="width: 180px;"
+                               value="{:input('request.name/s','')}" placeholder="请输关键字搜索">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        类型：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10" style="z-index: 2000;display: flex;margin-top: 10px;width: 180px;">
+                    <select name="level" lay-search>
+                        <option value=""
+                        <if condition="input('request.level/s','') eq '' ">selected</if>
+                        >暂不选择</option>
+                        <option value="1"
+                        <if condition="input('request.level/s','') eq 1 ">selected</if>
+                        >普通用户</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+
+        类型2：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10" style="z-index: 2000;display: flex;margin-top: 10px;width: 180px;">
+                    <select name="type" lay-search>
+                        <option value=""
+                        <if condition="input('request.type/s','') eq '' ">selected</if>
+                        >暂不选择</option>
+
+                        <foreach name="type_array" item="vo" key="key">
+                            <option value="{$key}"
+                            <if condition="input('request.type/s','') eq $key ">selected</if>
+                            >{$vo}</option>
+                        </foreach>
+
+
+                    </select>
+                </div>
+            </div>
+        </div>
+
+
+        类型3：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10" style="z-index: 2000;display: flex;margin-top: 10px;width: 180px;">
+                    <select name="group_id" lay-search>
+                        <option value=""
+                        <if condition="input('request.group_id/s','') eq '' ">selected</if>
+                        >暂不选择</option>
+
+                        <foreach name="group_list" key="key" item="vo">
+                            <option value="{$vo.id}"
+                            <if condition="input('request.group_id/s','') eq $vo.id ">selected</if>
+                            > {$vo.name}</option>
+                        </foreach>
+
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        用户：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10" style="z-index: 2000;display: flex;margin-top: 10px;width: 180px;">
+                    <select name="user_id" lay-search>
+                        <option value=""
+                        <if condition="input('request.user_id/s','') eq '' ">selected</if>
+                        >暂不选择</option>
+
+                        <foreach name="member_list" key="key" item="vo">
+                            <option value="{$vo.id}"
+                            <if condition="input('request.user_id/s','') eq $vo.id ">selected</if>
+                            >(ID:{$vo.id})-{$vo.nickname}-{$vo.phone}</option>
+                        </foreach>
+
+                    </select>
+                </div>
+            </div>
+        </div>
+
+
+        <!--        控制器-->
+        <!--        $where[] = $this->getBetweenTime($params['beginTime'], $params['endTime']);  -->
+        开始时间：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10"
+                     style="z-index: 2000;display: flex;margin-top: 10px;width: 180px;margin-right: 50px">
+                    <input type="text" class="form-control post-params js-date" name="beginTime"
+                           value="{:input('request.beginTime/s','')}" placeholder="请输入开始时间">
+                </div>
+            </div>
+        </div>
+
+
+        结束时间：
+        <div class="form-group">
+            <div class="layui-form-item">
+                <div class="col-md-6 col-sm-10" style="z-index: 2000;display: flex;margin-top: 10px;width: 150px;">
+                    <input type="text" class="form-control post-params js-date" name="endTime"
+                           value="{:input('request.endTime/s','')}" placeholder="请输入结束时间">
+                </div>
+            </div>
+        </div>
+
+
+        <input type="submit" class="btn btn-primary" value="搜索" style="margin-left: 100px"/>
+
+        <a style="text-decoration:none;"
+           href="javascript:parent.openIframeLayer('{:url('test_import')}','导入',{ area: ['65%', '85%'],move:'.layui-layer-title'});">
+            <div class="btn btn-success">
+                导入
+            </div>
+        </a>
+
+        <a type="button" class="btn btn-success ajax-export" href="javascript:;">导出</a>
+        <a class="btn btn-danger" href="{:url('index',array('params'=>$params))}">清空</a>
+        <input type="hidden" name="is_export" class="is_export" value="0">
+    </form>
+
+
+    <form class="js-ajax-form layui-form" method="post" autocomplete="off">
+
+        <br>
+        <div class="table-actions">
+            <button class="btn btn-danger btn-sm js-ajax-submit" type="submit" data-action="{:url('delete')}"
+                    data-subcheck="true" data-msg="你确定删除吗？">删除
+            </button>
+
+            <button class="btn btn-info btn-sm js-ajax-submit" type="submit"
+                    data-action="{:url('batch_post',['is_recommend'=>2])}"
+                    data-subcheck="true" data-msg="你确定设为推荐吗？">推荐
+            </button>
+
+
+            <button class="btn btn-warning btn-sm js-ajax-submit" type="submit"
+                    data-action="{:url('batch_post',['is_recommend'=>1])}"
+                    data-subcheck="true" data-msg="你确定取消推荐吗？">取消推荐
+            </button>
+
+            <button class="btn btn-success btn-sm js-ajax-submit" type="submit" data-action="{:url('list_order_post')}">
+                排序
+            </button>
+
+        </div>
+
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <th style="width: 16px">
+                    <label>
+                        <input type="checkbox" class="js-check-all" data-direction="x" data-checklist="js-check-x">
+                    </label>
+                </th>
+                <th style="width: 60px">排序</th>
+
+                <th style="width: 60px">ID</th>
+                <th style="width: 60px">用户信息</th>
+                <th style="width: 60px">礼物名字</th>
+                <th style="width: 60px">礼物价格</th>
+                <th style="width: 60px">礼物图片</th>
+                <th style="width: 60px">多图</th>
+                <th style="width: 60px">状态</th>
+                <th style="width: 60px">推荐</th>
+                <th style="width: 60px">创建时间</th>
+                <th style="width: 160px">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+
+
+            <foreach name="list" item="vo">
+                <tr>
+                    <td>
+                        <input type="checkbox" class="js-check" data-yid="js-check-y" data-xid="js-check-x" name="ids[]"
+                               value="{$vo.id}">
+                    </td>
+                    <td>
+                        <input type="text" class="input input-order valid" name="list_order[{$vo.id}]"
+                               value="{$vo.list_order}">
+                    </td>
+
+                    <td>
+                        <!--方法1-->
+                        <in name="$vo.id" value="$file_id">
+                            <input type="checkbox" style="width: 25px;height: 25px;" class="js-check post-params"
+                                   data-yid="js-check-y"
+                                   data-xid="js-check-x"
+                                   name="ids[]"
+                                   value="{$vo.id}" checked="checked">
+                            <else/>
+                            <input type="checkbox" style="width: 25px;height: 25px;" class="js-check post-params"
+                                   data-yid="js-check-y"
+                                   data-xid="js-check-x"
+                                   name="ids[]"
+                                   value="{$vo.id}">
+                        </in>
+
+
+                        <!--方法2-->
+                        <input type="checkbox" style="width: 25px;height: 25px;" class="js-check post-params"
+                               data-yid="js-check-y"
+                               data-xid="js-check-x"
+                               name="ids[]"
+                               value="{$vo.id}"
+                        <in name="$vo.id" value="$file_id">checked</in>
+                        >
+
+
+                    </td>
+
+                    <td>{$vo.id}</td>
+
+                    <td>
+                        <div style="display: flex;align-items: center;">
+                            <input type="text"
+                                   style=" width: 200px;padding: 10px;border: 1px solid #ecf0f1;background-color: #fff;"
+                                   class="form-control textToCopy" readonly="readonly" value="{$vo.code}">
+                            <button type="button" class="btn btn-mini btn-default" onclick="copyContent('{$vo.code}')">
+                                复制
+                            </button>
+                        </div>
+                    </td>
+
+                    <td>{$name|default=''}</td>
+                    <td>
+                        <if condition="!empty($vo.user_info)">
+                            <a href="javascript:parent.openIframeLayer('{:url('member/find',['id'=>$vo.user_id])}','用户详情',{ area: ['45%', '65%'],move:'.layui-layer-title'});">
+                                <div style="text-align: center;">
+                                    <p>(ID:{$vo.user_info.id})</p>
+                                    <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.user_info.avatar)}');">
+                                        <img src="{:cmf_get_image_preview_url($vo.user_info.avatar)}"
+                                             style="width:30px;height:30px;border-radius:30px;">
+                                    </a>
+                                    <span ondblclick="copyContent('{$vo.user_info.openid}')">{$vo.user_info.nickname}</span>
+                                </div>
+                            </a>
+                        </if>
+                    </td>
+                    <td>{$vo.name}</td>
+                    <td>{$vo.price}</td>
+                    <td>{$vo.particulars|mb_substr=0,10}...</td>
+                    <td>截取前30位字符 {:mb_substr($vo.introduce,0,30,"utf-8")}</td>
+                    <td>
+                        <a class="remark"
+                           href="javascript:parent.openIframeLayer('{:url('remark',['id'=>$vo.id])}','备注',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                        >{$vo.remark|default='无'}</a>
+
+                        <script>
+                            //悬浮提示,订单点击备注
+                            $(function () {
+                                var tips;
+                                $('.remark').on({
+                                    //延时1秒
+                                    mouseenter: function () {
+                                        var that = this;
+                                        tips = layer.tips("<span style='color:black;font-size: 15px;font-weight: 400;'>点击备注</span>", that, {
+                                            tips: [1, '#efefef'],
+                                            time: 0,
+                                            area: 'auto',
+                                            maxWidth: 500
+                                        });
+                                    },
+                                    //去除
+                                    mouseleave: function () {
+                                        layer.close(tips);
+                                    }
+                                });
+                            })
+                        </script>
+                    </td>
+                    <td>
+                        <if condition="!empty($vo.image)">
+                            <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.image)}');">
+                                <img src="{:cmf_get_image_preview_url($vo.image)}"
+                                     style="width:40px;height:40px; ">
+                            </a>
+                        </if>
+                    </td>
+                    <td>
+                        <if condition="!empty($vo.images)">
+                            <foreach name="vo.images" item="value">
+                                <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($value)}');">
+                                    <img src="{:cmf_get_image_preview_url($value)}"
+                                         style="width:40px;height:40px; ">
+                                </a>
+                            </foreach>
+                        </if>
+                    </td>
+                    <td>{$vo.blacklist==1?'正常':'已拉黑'}</td>
+                    <td>
+                        <if condition="$vo.is_recommend == 1">
+                            未推荐
+                            <else/>
+                            已推荐
+                        </if>
+                    </td>
+                    <td>
+                        <!--状态-->
+                        <!--开关 class加上 layui-form-->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="status001" name="status"
+                                   value="{$vo.id}"
+                            <if condition="$vo.status == 1">checked</if>
+                            >
+                            <script>
+                                layui.use(['layer', 'form', 'slider'], function () {
+                                    var layer = layui.layer, form = layui.form;
+
+
+                                    form.on('switch(status001)', function (data) {
+                                        var id = data.value;
+                                        var status = 2;//未选中状态值
+                                        if (this.checked) {
+                                            status = 1;//选中状态值
+                                        }
+                                        $.ajax({
+                                            url: "{:url('batch_post')}",
+                                            type: "POST",
+                                            data: {id: id, status: status},
+                                            success: function (res) {
+                                                //console.log(res);
+                                                if (res.code == 1) {
+                                                    layer.msg(res.msg, {icon: 1});
+                                                } else {
+                                                    layer.msg(res.msg, {icon: 7});
+                                                }
+                                            }
+                                        });
+                                    });
+
+
+                                });
+                            </script>
+                        </div>
+                    </td>
+
+                    <td>
+                        <!--推荐-->
+                        <!--开关 class加上 layui-form  -->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="is_recommend"
+                                   name="is_recommend"
+                                   value="{$vo.id}"
+                            <if condition="$vo.is_recommend == 1">checked</if>
+                            >
+                        </div>
+                        <script>
+                            layui.use(['layer', 'form', 'slider'], function () {
+                                var layer = layui.layer, form = layui.form;
+
+
+                                form.on('switch(is_recommend)', function (data) {
+                                    var id = data.value;
+                                    var is_recommend = 2;//未选中状态值
+                                    if (this.checked) {
+                                        is_recommend = 1;//选中状态值
+                                    }
+                                    $.ajax({
+                                        url: "{:url('batch_post')}",
+                                        type: "POST",
+                                        data: {id: id, is_recommend: is_recommend},
+                                        success: function (res) {
+                                            //console.log(res);
+                                            if (res.code == 1) {
+                                                layer.msg(res.msg, {icon: 1});
+                                            } else {
+                                                layer.msg(res.msg, {icon: 7});
+                                            }
+                                        }
+                                    });
+                                });
+
+
+                            });
+                        </script>
+                    </td>
+                    <td>{$vo.createtime|date='Y-m-d H:i:s'}</td>
+                    <td>
+
+
+                        <a class="btn btn-xs btn-success" href="{:url('edit',['id'=>$vo.id])}">编辑</a>
+
+
+                        <a class="btn btn-xs btn-primary"
+                           href="javascript:parent.openIframeLayer('{:url('find',['id'=>$vo.id])}','[{$vo.name}]查看',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                        >查看</a>
+
+
+                        <a class="btn btn-xs btn-primary"
+                           href="javascript:parent.openIframeLayer('{:url('edit',['id'=>$vo.id,'pid'=>1])}','[{$vo.name}]查看',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                        >编辑</a>
+
+
+                        <if condition="APP_DEBUG">
+                            <a class="btn btn-xs btn-danger js-ajax-delete"
+                               href="{:url('delete',array('id'=>$vo.id))}">删除</a>
+                        </if>
+
+
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="status" name="status"
+                                   value="{$vo.id}"
+                            <if condition="$vo.status == 2">checked</if>
+                            >
+                        </div>
+
+
+                        <if condition="$vo.status == 1">
+                            <a class="btn btn-xs btn-info"
+                               href="javascript:parent.openIframeLayer('{:url('find',['id'=>$vo.id,'status'=>2])}','[{$vo.name}]同意',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                            >同意</a>
+                            <a class="btn btn-xs btn-warning"
+                               href="javascript:parent.openIframeLayer('{:url('find',['id'=>$vo.id,'status'=>3])}','[{$vo.name}]拒绝',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                            >拒绝</a>
+
+
+                            <a class="btn btn-xs btn-info js-ajax-delete" data-msg="确认同意？"
+                               href="{:url('batch_post',['id'=>$vo.id,'status'=>2])}">同意</a>
+                            <a class="btn btn-xs btn-warning js-ajax-delete" data-msg="确认拒绝？"
+                               href="{:url('batch_post',['id'=>$vo.id,'status'=>3])}">拒绝</a>
+
+
+                            <a class="btn btn-xs btn-info js-ajax-delete" data-msg="确认同意？"
+                               href="{:url('batch_post',['id'=>$vo.id,'status'=>2])}">同意</a>
+                            <a class="btn btn-xs btn-warning"
+                               href="javascript:parent.openIframeLayer('{:url('find',['id'=>$vo.id,'status'=>3])}','[{$vo.name}]拒绝',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                            >拒绝</a>
+                        </if>
+
+
+                        <if condition="$vo.is_recommend == 1">
+                            <a class="btn btn-xs btn-info js-ajax-delete" data-msg="确认推荐？"
+                               href="{:url('batch_post',['id'=>$vo.id,'is_recommend'=>2])}">推荐</a>
+                            <else/>
+                            <a class="btn btn-xs btn-warning js-ajax-delete" data-msg="确认取消推荐？"
+                               href="{:url('batch_post',['id'=>$vo.id,'is_recommend'=>1])}">取消推荐</a>
+                        </if>
+
+
+                        <if condition="$vo.blacklist == 1">
+                            <a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定拉黑用户？"
+                               href="{:url('batch_post',['id'=>$vo.id,'status'=>1])}">拉黑</a>
+                            <else/>
+                            <a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定恢复正常模式？"
+                               href="{:url('batch_post',['id'=>$vo.id,'status'=>2])}">恢复</a>
+                        </if>
+
+
+                    </td>
+                </tr>
+
+            </foreach>
+            </tbody>
+
+        </table>
+
+    </form>
+
+    <div class="pagination">{$page|default=''}</div>
+
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>
+
+
+<!--layui弹框 子页面给父页面传值-->
+<script>
+
+
+    //悬浮提示
+    $(function () {
+        var tips;
+        $('.order_num').on({
+            //延时1秒
+            mouseenter: function () {
+                var that = this;
+                tips = layer.tips("<span style='color:black;font-size: 15px;font-weight: 400;'>点击复制订单号</span>", that, {
+                    tips: [1, '#efefef'],
+                    time: 0,
+                    area: 'auto',
+                    maxWidth: 500
+                });
+            },
+
+            //去除
+            mouseleave: function () {
+                layer.close(tips);
+            }
+        });
+
+
+        $('.exp_num').on({
+            mouseenter: function () {
+                var that = this;
+                tips = layer.tips("<span style='color:black;font-size: 15px;font-weight: 400;'>点击复制快递单号</span>", that, {
+                    tips: [1, '#efefef'],
+                    time: 0,
+                    area: 'auto',
+                    maxWidth: 500
+                });
+            },
+            mouseleave: function () {
+                layer.close(tips);
+            }
+        });
+
+
+        $('.address').on({
+            mouseenter: function () {
+                var that = this;
+                tips = layer.tips("<span style='color:black;font-size: 15px;font-weight: 400;'>点击复制地址信息</span>", that, {
+                    tips: [1, '#efefef'],
+                    time: 0,
+                    area: 'auto',
+                    maxWidth: 500
+                });
+            },
+            mouseleave: function () {
+                layer.close(tips);
+            }
+        });
+
+    })
+
+
+    //layui弹框 子页面给父页面传值
+
+    //html ---------
+    // <div className="col-xs-4 text-left" style="padding-left: 50px;">
+    // <button type="button" className="btn btn-success" onClick='addCategory("{:url(' admin_remark
+    //     ',array(' id'=>$vo[' id']))}");'>添加</button>
+    // </div>
+
+    //js 父页面  -----------
+    function addCategory(url) {
+        layer.open({
+            title: '添加分类',
+            type: 2,
+            area: ['700px', '530px'],
+            fix: false, //不固定
+            maxmin: true,
+            moveOut: true,
+            content: url,
+            success: function (layero, index) {
+            },
+            end: function () {
+                var handle_status = $("#handle_status").val();
+                if (handle_status == '1') {
+                    layer.msg('添加成功！', {
+                        icon: 1,
+                        time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                    }, function () {
+                        history.go(0);
+                    });
+                } else if (handle_status == '2') {
+                    layer.msg('添加失败！', {
+                        icon: 2,
+                        time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                    }, function () {
+                        history.go(0);
+                    });
+                }
+            }
+        });
+    }
+
+
+    // js ---  子页面 -------
+    // parent.$("#admin_remark-"+parameter.id).html(parameter.admin_remark);  父页面赋值
+
+</script>
+

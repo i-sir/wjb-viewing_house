@@ -1,0 +1,26 @@
+<include file="public@header"/></head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('index')}">列表</a></li>
+        <li><a href="{:url('add')}">添加</a></li>
+        <li class="active"><a href="{:url('edit',['id'=>$id])}"> 编辑</a></li>
+    </ul>
+
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20 layui-form" autocomplete="off" action="{:url('edit_post')}">
+
+        <include file="gift/form"/>
+
+        <!-- 主键id -->
+        <input type="text" name="id" value="{$id}" class="form-control post-params item-left" style="display: none">
+
+        <div class="col-sm-offset-2 col-sm-10 edit_post_save">
+            <button type="submit" class="btn btn-primary js-ajax-submit">保存</button>
+            <a class="btn btn-default" href="javascript:history.back(-1);">返回</a>
+        </div>
+    </form>
+
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="{:url('index')}">提现列表</a></li>
+    </ul>
+
+
+    <form class="well form-inline margin-top-20" method="get" autocomplete="off" action="{:url('index')}">
+
+        关键字:
+        <input type="text" class="form-control post-params" name="keyword" style="width: 180px;"
+               value="{:input('request.keyword/s','')}" placeholder="请输入{:lang('搜索关键字')}">
+
+
+        <input type="submit" class="btn btn-primary" value="搜索"/>
+        <a class="btn btn-danger" href='{:url("index")}'>清空</a>
+    </form>
+
+
+    <table class="table table-hover table-bordered margin-top-20">
+        <thead>
+        <tr>
+            <th width="50">ID</th>
+            <th>提现方式</th>
+            <th>用户信息</th>
+            <!--            <th>提现总费用</th>-->
+            <!--            <th>手续费</th>-->
+            <th>提现金额</th>
+            <th>支付宝用户名字</th>
+            <th>支付宝账号</th>
+            <th>创建时间</th>
+            <th>状态</th>
+            <th>拒绝</th>
+            <th width="320">{:lang('ACTIONS')}</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <foreach name="list" item="vo">
+            <tr>
+                <td>{$vo.id}</td>
+                <td>{$vo.type_name}</td>
+                <td>
+                    <if condition="!empty($vo['avatar'])">
+                        <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.avatar)}');">
+                            <img src="{:cmf_get_image_preview_url($vo.avatar)}"
+                                 style="width:30px;height:30px;border-radius:30px;">
+                        </a>
+                    </if>
+                    {$vo.nickname}
+                </td>
+                <!--<td>{$vo.price}</td>-->
+                <!--<td>{$vo.charges}</td>-->
+                <td>{$vo.price - $vo.charges}</td>
+                <td>{$vo.ali_username}</td>
+                <td>{$vo.ali_account}</td>
+                <td>{$vo.create_time}</td>
+                <td>{$vo.status_name}</td>
+                <td>{$vo.refuse}</td>
+                <td>
+                    <if condition="$vo['status'] eq 1">
+                        <a class="btn btn-xs btn-primary js-ajax-delete" data-msg="通过手动打款？"
+                           href="{:url('withdrawal/update_withdrawal',array('id'=>$vo['id'],'status'=>2))}">审核通过&手动打款</a>
+
+
+                        <a class="btn btn-xs btn-danger"
+                           href="javascript:parent.openIframeLayer('{:url('refuse',array('id'=>$vo['id']))}','拒绝',{ area: ['65%', '85%'],});"
+                        >审核拒绝</a>
+
+                        <else/>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        </tbody>
+    </table>
+    <ul class="pagination">{$page|default=''}</ul>
+
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

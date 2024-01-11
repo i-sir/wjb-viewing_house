@@ -1,0 +1,198 @@
+{$head}
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="{$url_list}">{$list_name}</a></li>
+
+        <if condition="isset($index_add)">
+            {$menu_add}
+            <li><a href="{$url_add}">添加</a></li>
+            {$end_if}
+        </if>
+
+    </ul>
+
+    <form class="well form-inline margin-top-20 layui-form ajax-form w-form-search" method="get" autocomplete="off">
+        关键字：
+        <div class="form-group layui-form">
+            <div class="layui-form-item" style="margin-bottom: 0 !important;">
+                <div class="col-md-12">
+                    <div class="layui-inline">
+                        <input type="text" class="form-control" name="name" style="width: 180px;"
+                               value="{$name}" placeholder="请输关键字搜索">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="submit" class="btn btn-primary" value="搜索" style="margin-left: 10px"/>
+        <a class="btn btn-danger" href="{$url_list}">清空</a>
+
+
+        <if condition="isset($index_enter)">
+            <a style="text-decoration:none;"
+               href="javascript:parent.openIframeLayer('{$import}','导入',{ area: ['65%', '85%'],move:'.layui-layer-title'});">
+                <div class="btn btn-success">
+                    导入
+                </div>
+            </a>
+        </if>
+
+
+        <if condition="isset($index_out)">
+            <a class="btn btn-info ajax-export" href="javascript:;">导出</a>
+            <input type="hidden" name="is_export" class="is_export" value="0">
+        </if>
+    </form>
+
+
+    <form class="js-ajax-form" method="post" autocomplete="off">
+
+        <br>
+        <div class="table-actions">
+
+            <if condition="isset($index_delete_s)">
+                {$menu_delete}
+                <button class="btn btn-danger btn-sm js-ajax-submit" type="submit" data-action="{$url_delete_all}"
+                        data-subcheck="true" data-msg="{:lang('DELETE_CONFIRM_MESSAGE')}">{:lang('DELETE')}
+                </button>
+                {$end_if}
+            </if>
+
+            <if condition="isset($index_recommend)">
+                {$menu_recommend}
+                <button class="btn btn-info btn-sm js-ajax-submit" type="submit" data-action="{$recommend_post}"
+                        data-subcheck="true" data-msg="你确定设为推荐吗？">推荐
+                </button>
+
+                <button class="btn btn-warning btn-sm js-ajax-submit" type="submit" data-action="{$no_recommend_post}"
+                        data-subcheck="true" data-msg="你确定取消推荐吗？">取消推荐
+                </button>
+                {$end_if}
+            </if>
+
+
+            <if condition="isset($index_list_order)">
+                {$menu_list_order}
+                <button class="btn btn-success btn-sm js-ajax-submit" type="submit" data-action="{$list_order_post}">
+                    排序
+                </button>
+                {$end_if}
+            </if>
+
+
+        </div>
+
+
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <if condition="isset($index_recommend) || isset($index_delete_s)">
+                    {$menu_recommend}
+                    <th style="width: 16px">
+                        <label>
+                            <input type="checkbox" class="js-check-all" data-direction="x" data-checklist="js-check-x">
+                        </label>
+                    </th>
+                    {$end_if}
+                </if>
+
+                <if condition="isset($index_list_order)">
+                    {$menu_list_order}
+                    <th style="width: 60px">排序</th>
+                    {$end_if}
+                </if>
+
+
+                <foreach name="fields" item="vo">
+                    <th style="width: 60px">{$vo.COLUMN_COMMENT}</th>
+                </foreach>
+
+                <th style="width: 80px">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {$foreach}
+            <tr>
+                <if condition="isset($index_recommend) || isset($index_delete_s)">
+                    {$menu_recommend}
+                    <td>
+                        <input type="checkbox" class="js-check post-params" data-yid="js-check-y" data-xid="js-check-x"
+                               name="ids[]"
+                               value="{$id}">
+                    </td>
+                    {$end_if}
+                </if>
+
+
+                <if condition="isset($index_list_order)">
+                    {$menu_list_order}
+                    <td>
+                        <input type="text" class="input input-order valid post-params" name="{$name_list_order}"
+                               value="{$value_list_order}">
+                    </td>
+                    {$end_if}
+                </if>
+
+
+                <foreach name="fields" item="v">
+                    <td>{$v.index_html}</td>
+                </foreach>
+
+                <td>
+                    <if condition="isset($index_edit)">
+                        {$menu_edit}
+                        <a class="btn btn-xs btn-success" href="{$url_edit}">{:lang('EDIT')}</a>
+                        {$end_if}
+                    </if>
+
+                    <if condition="isset($index_find)">
+                        {$menu_find}
+                        <a class="btn btn-xs btn-primary"
+                           href="javascript:parent.openIframeLayer('{$find_id}','[{$find_name}]查看',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                        >查看</a>
+                        {$end_if}
+                    </if>
+
+
+                    <if condition="isset($index_delete)">
+                        {$menu_delete}
+                        {$url_delete}
+                        {$end_if}
+                    </if>
+
+
+                </td>
+            </tr>
+            {$foreachEnd}
+            </tbody>
+        </table>
+    </form>
+
+    {$page}
+</div>
+<script src="{$admin_js}"></script>
+</body>
+</html>
+
+
+<!--导出,筛选查询-->
+<script>
+    //导出
+    $(".ajax-export").click(function () {
+        //alert("正在开发中...");
+        $(".is_export").val(1);
+        $(".ajax-form").submit();
+        $(".is_export").val(0);
+        return false;
+    });
+
+    //搜索
+    $(".bt_search").click(function () {
+        $(".w-form-search").removeAttr('action');
+        $(".w-form-search").attr('action', "{:url('index')}");
+        $(".w-form-search").submit();
+    });
+</script>
+

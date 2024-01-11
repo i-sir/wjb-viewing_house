@@ -1,0 +1,1555 @@
+<!--富文本-->
+<!--if ($result["content"]) $result["content"] = htmlspecialchars_decode(cmf_replace_content_file_url($result["content"]));-->
+
+<!--富文本-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">内容</label>
+    <div class="col-md-6 col-sm-10">
+        <script type="text/plain" id="content" name="content">
+                      {:cmf_replace_content_file_url(htmlspecialchars_decode($content))}
+        </script>
+        <script type="text/javascript">
+            //编辑器路径定义
+            var editorURL = GV.WEB_ROOT;
+        </script>
+        <script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+        <script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                editorcontent = new baidu.editor.ui.Editor();
+                editorcontent.render('content');
+                try {
+                    editorcontent.sync();
+                } catch (err) {
+                }
+            });
+        </script>
+    </div>
+</div>
+
+<!--文本域textarea-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">备注:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <textarea class="form-control post-params item-left" name="remark">{$remark|default=''}</textarea>
+    </div>
+</div>
+
+<!--input框-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">礼物名字:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input type="text" name="name" class="form-control post-params item-left" value="{$name|default=''}">
+    </div>
+</div>
+
+
+<!--number数字框-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">礼物价格:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input type="number" min="0.01" name="price" class="form-control post-params item-left"
+               value="{$price|default=''}">
+    </div>
+</div>
+
+<!--layui多选,单选框 (checkbox) (radio) -->
+<div class="form-group">
+    <label class="col-sm-2 control-label">多选,单选框:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input type="checkbox" class="form-control" lay-skin="tag" name="api_controller" title="api控制器" checked>
+        <input type="checkbox" class="form-control" lay-skin="tag" name="api_paginate" title="api控制器(分页)" checked>
+        <input type="checkbox" class="form-control" lay-skin="tag" name="api_checkAuth" title="api控制器(检测是否授权)">
+        <input type="checkbox" class="form-control" lay-skin="tag" name="api_model" title="api模型" checked>
+        <input type="radio" class="form-control" name="api_openid" value="openid" title="openid" checked>
+        <input type="radio" class="form-control" name="api_openid" value="token" title="token">
+    </div>
+</div>
+
+
+<!--时间处理;开始时间 Y-m-d H:i-->
+if($params['begin_time']) $params['begin_time'] = strtotime($params['begin_time']);
+if($params['end_time']) $params['end_time'] = strtotime($params['end_time']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">开始时间:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition='$begin_time'>
+            <input type="text" name="begin_time" required readonly="readonly"
+                   class="form-control post-params item-left"
+                   value="{$begin_time|date='Y-m-d H:i'}">
+            <else/>
+            <input type="text" name="begin_time" required class="form-control post-params item-left js-datetime">
+        </if>
+    </div>
+</div>
+
+<!--时间处理;结束时间 Y-m-d H:i-->
+if($params['begin_time']) $params['begin_time'] = strtotime($params['begin_time']);
+if($params['end_time']) $params['end_time'] = strtotime($params['end_time']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">结束时间:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition='$end_time'>
+            <input type="text" name="end_time" required readonly="readonly" class="form-control post-params item-left "
+                   value="{$end_time|date='Y-m-d H:i'}">
+            <else/>
+            <input type="text" name="end_time" required class="form-control post-params item-left js-datetime">
+        </if>
+    </div>
+</div>
+
+
+<!--时间处理;开始时间 Y-m-d  (begin_time) -->
+if($params['begin_time']) $params['begin_time'] = strtotime($params['begin_time']);
+if($params['end_time']) $params['end_time'] = strtotime($params['end_time']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">开始时间:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition='$begin_time'>
+            <input type="text" name="begin_time" required readonly="readonly"
+                   class="form-control post-params item-left"
+                   value="{$begin_time|date='Y-m-d'}">
+            <else/>
+            <input type="text" name="begin_time" required class="form-control post-params item-left js-datetime">
+        </if>
+    </div>
+</div>
+
+<!--时间处理;结束时间 Y-m-d (end_time)  -->
+if($params['begin_time']) $params['begin_time'] = strtotime($params['begin_time']);
+if($params['end_time']) $params['end_time'] = strtotime($params['end_time']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">结束时间:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition='$end_time'>
+            <input type="text" name="end_time" required readonly="readonly" class="form-control post-params item-left "
+                   value="{$end_time|date='Y-m-d'}">
+            <else/>
+            <input type="text" name="end_time" required class="form-control post-params item-left js-datetime">
+        </if>
+    </div>
+</div>
+
+
+<!--自定义表单 多个input框,自定义可删除,可添加-->
+<span>
+<div class="form-group">
+    <label class="col-sm-2 control-label">标签:</label>
+    <div class="layui-input-block col-md-6 col-sm-10" id="value">
+        <if condition="!empty($tag)">
+            <foreach name="$tag" key="tag_key" item="tag_val">
+                <div class="layui-form-item" style="display: flex">
+                    <input type="text" name="tag[]"
+                           value="{$tag_val}" class="form-control post-params">
+                    <div style="margin-left: 55px;">
+                        <button type="button"
+                                class="layui-btn layui-btn-danger layui-btn-sm removeclass">
+                            <i class="layui-icon">&#xe67e;</i></button>
+                    </div>
+                </div>
+            </foreach>
+        </if>
+        <div class="layui-form-item" style="display: flex">
+            <input type="text" name="tag[]" class="form-control post-params">
+            <div style="margin-left: 55px;">
+                <button id="value_000001" type="button"
+                        class="layui-btn layui-btn-warm layui-btn-sm">
+                    <i class="layui-icon">&#xe654; </i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    layui.use(['element', 'jquery', 'layer', 'form', 'laydate'], function () {
+            var form = layui.form
+                , element = layui.element
+                , laydate = layui.laydate
+                , $ = layui.$;
+
+            //删除动态添加的input输入框
+            $("body").on('click', ".removeclass", function () {
+                //元素移除前校验是否被引用
+                var approvalName = $(this).parent().prev('div.layui-input-inline').children().val();
+                var parentEle = $(this).parent().parent();
+                parentEle.remove();
+            });
+
+            //超大件 体积
+            var o = 0;
+
+            $("#value_000001").click(function () {
+                var this_craft = this.value;
+                var str = '<div class="layui-form-item" style="display: flex">' +
+                    ' <input type="text" name="tag[]"  class="form-control post-params" >' +
+                    '<div class="layui-input-block" style="margin-left: 55px">' +
+                    '<button type="button" class="layui-btn layui-btn-danger layui-btn-sm removeclass"> <i class="layui-icon">&#xe67e;</i> </button>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+                $("#value").append(str);
+                form.render('select');
+            });
+        }
+    )
+</script>
+</span>
+
+<!--自定义表单 2.0+复选框 ,input可以添加,删除,复选框也是-->
+<span>
+<div class="form-group">
+    <label class="col-sm-2 control-label">值:</label>
+
+    <div class="layui-input-block col-md-6 col-sm-10" id="value">
+        <if condition="!empty($values)">
+            <foreach name="$values" key="key" item="val">
+                <div class="layui-form-item" style="display: flex">
+                    <div class="col-md-10 col-sm-10">
+                        <div class="col-md-3 col-sm-10">
+                            <in name="$key" value="$val.answer">
+                                <input type="checkbox" name="answer[]" style="width: 20px"
+                                       class="form-control post-params"
+                                       checked="checked">
+                                <else/>
+                                <input type="checkbox" name="answer[]" style="width: 20px"
+                                       class="form-control post-params">
+                            </in>
+                        </div>
+                        <div class="col-md-3 col-sm-10">
+                            <input type="text" name="option[]" style="width: 140px;margin-right: 450px;"
+                                   placeholder="选择" value="{$val.option}" class="form-control post-params">
+                        </div>
+                    </div>
+                    <div style="margin-left: 45px;">
+                        <button type="button"
+                                class="layui-btn layui-btn-danger layui-btn-sm removeclass">
+                            <i class="layui-icon">&#xe67e;</i></button>
+                    </div>
+                </div>
+            </foreach>
+        </if>
+
+        <div class="layui-form-item" style="display: flex">
+            <div class="col-md-10 col-sm-10">
+                <div class="col-md-3 col-sm-10">
+                    <input type="checkbox" name="answer[]" style="width: 20px"
+                           class="form-control post-params">
+                </div>
+                <div class="col-md-3 col-sm-10">
+                    <input type="text" name="option[]" style="width: 140px;margin-right: 450px;" placeholder="选择"
+                           class="form-control post-params">
+                </div>
+            </div>
+            <div style="margin-left: 45px;">
+                <button id="value_1" type="button"
+                        class="layui-btn layui-btn-warm layui-btn-sm">
+                    <i class="layui-icon">&#xe654; </i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        layui.use(['element', 'jquery', 'layer', 'form', 'laydate'], function () {
+                var form = layui.form
+                    , element = layui.element
+                    , laydate = layui.laydate
+                    , $ = layui.$;
+
+                //删除动态添加的input输入框
+                $("body").on('click', ".removeclass", function () {
+                    //元素移除前校验是否被引用
+                    var approvalName = $(this).parent().prev('div.layui-input-inline').children().val();
+                    var parentEle = $(this).parent().parent();
+                    parentEle.remove();
+                });
+
+
+                //超大件 体积
+                var o = 0;
+
+                $("#value_1").click(function () {
+                    var this_craft = this.value;
+
+                    var str = '<div class="layui-form-item" style="display: flex">' +
+                        '<div class="col-md-10 col-sm-10">' +
+                        '<div class="col-md-3 col-sm-10">' +
+                        ' <input type="checkbox"  name="answer[]"   style="width: 20px" class="form-control post-params" > ' +
+                        '</div>' +
+                        '<div class="col-md-3 col-sm-10">' +
+                        ' <input type="text" name="option[]" style="width: 140px;margin-right: 450px;" placeholder="选择"' +
+                        '                           lay-verify="required" value=""' +
+                        '                           class="form-control post-params" >' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="layui-input-block" style="margin-left: 45px">' +
+                        '<button type="button" class="layui-btn layui-btn-danger layui-btn-sm removeclass"> <i class="layui-icon">&#xe67e;</i> </button>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+
+                    $("#value").append(str);
+                    form.render('select');
+                });
+            }
+        )
+    </script>
+</div>
+</span>
+
+
+<!--多图展示  图片展示 (images)-->
+if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">多图:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <notempty name="$vo.images">
+            <foreach name="$vo.images" item="val">
+                <li id="saved-goods-image{$key}">
+                    <div style="float:left; margin-top: 2px;margin-left: 2px;">
+                        <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($val)}');">
+                            <img id="photo-goods-{$key}-preview" src="{:cmf_get_image_preview_url($val)}"
+                                 style="width: 35px;height: 35px;"
+                                 onclick="parent.imagePreviewDialog(this.src);">
+                        </a>
+                    </div>
+                </li>
+            </foreach>
+        </notempty>
+    </div>
+</div>
+
+
+<!--图片 (image)-->
+if ($item['image']) $item['image'] = cmf_get_asset_url($item['image']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">图片</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input id="photo-1000000" type="hidden" class="form-control post-params item-left" name="image"
+               value="{$image|default=''}">
+        <if condition="!empty($image)">
+            <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($image)}');">
+                <img src="{:cmf_get_image_preview_url($image)}"
+                     id="photo-1000000-preview" style="width: 80px;height: 80px">
+            </a>
+            <else/>
+            <img src="/static/images/default.png"
+                 id="photo-1000000-preview" style="width: 80px;height: 80px">
+        </if>
+        <a href="javascript:uploadOneImage('图片上传','#photo-1000000');">上传</a>
+        <a onclick="$('#photo-1000000-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#photo-1000000').val('');return false;">取消图片</a>
+    </div>
+</div>
+
+
+<!--轮播图  (images)-->
+if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">轮播图 <p
+            style="font-size: 4px;color: red;">
+        建议尺寸750*400
+        <br>
+        第一个为展示图
+    </p></label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($images)">
+            <ul id="photos-goods-0000001" class="pic-list list-unstyled form-inline">
+                <foreach name="images" item="vo">
+                    <li id="saved-goods-image-0000001-{$key}">
+                        <div style="float:left; width:80px;">
+                            <input id="photo-goods-0000001-{$key}" type="hidden" name="images[]" value="{$vo}">
+                            <img id="photo-goods-0000001-{$key}-preview" src="{:cmf_get_image_preview_url($vo)}"
+                                 width="80" onclick="parent.imagePreviewDialog(this.src);">
+                            <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000001-{$key}');">替换</a>
+                            <a href="javascript:(function(){$('#saved-goods-image-0000001-{$key}').remove();})();">移除</a>
+                        </div>
+                    </li>
+                </foreach>
+            </ul>
+            <else/>
+            <ul id="photos-goods-0000001" class="pic-list list-unstyled form-inline">
+                <li id="saved-goods-image-0000001">
+                    <div style="float:left; width:80px;">
+                    </div>
+                </li>
+            </ul>
+        </if>
+        <a href="javascript:uploadMultiImage('图片上传','#photos-goods-0000001','photos-goods-item-tpl-0000001');"
+           class="btn btn-sm btn-default">选择图片</a>
+        <script type="text/html" id="photos-goods-item-tpl-0000001">
+            <li id="saved-goods-image-0000001-{id}">
+                <div style="float:left; width:80px;">
+                    <input id="photo-goods-0000001-{id}" type="hidden" name="images[]" value="{filepath}">
+                    <img id="photo-goods-0000001-{id}-preview" src="{url}" width="80"
+                         onclick="imagePreviewDialog(this.src);">
+                    <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000001-{id}');">替换</a>
+                    <a href="javascript:(function(){$('#saved-goods-image-0000001-{id}').remove();})();">移除</a>
+                </div>
+            </li>
+        </script>
+    </div>
+</div>
+
+
+<!--图集 - 换行展示  (images) -->
+if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">图集:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($images)">
+            <ul id="photos-goods-0000001" class="pic-list list-unstyled form-inline">
+                <foreach name="images" item="vo">
+                    <li id="saved-goods-image-0000001-{$key}" style="margin-bottom: 5px;">
+                        <input id="photo-goods-0000001-{$key}" type="hidden" name="images[]" value="{$vo}">
+                        <img id="photo-goods-0000001-{$key}-preview" src="{:cmf_get_image_preview_url($vo)}"
+                             width="35" onclick="parent.imagePreviewDialog(this.src);">
+                        <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000001-{$key}');">替换</a>
+                        <a href="javascript:(function(){$('#saved-goods-image-0000001-{$key}').remove();})();">移除</a>
+                    </li>
+                </foreach>
+            </ul>
+            <else/>
+            <ul id="photos-goods-0000001" class="pic-list list-unstyled form-inline">
+                <li id="saved-goods-image-0000001" style="margin-bottom: 5px;">
+                </li>
+            </ul>
+        </if>
+        <a href="javascript:uploadMultiImage('图片上传','#photos-goods-0000001','photos-goods-item-tpl-0000001');"
+           class="btn btn-sm btn-default">选择图片</a>
+        <script type="text/html" id="photos-goods-item-tpl-0000001">
+            <li id="saved-goods-image-0000001-{id}" style="margin-bottom: 5px;">
+                <input id="photo-goods-0000001-{id}" type="hidden" name="images[]" value="{filepath}">
+                <img id="photo-goods-0000001-{id}-preview" src="{url}" width="35"
+                     onclick="imagePreviewDialog(this.src);">
+                <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000001-{id}');">替换</a>
+                <a href="javascript:(function(){$('#saved-goods-image-0000001-{id}').remove();})();">移除</a>
+            </li>
+        </script>
+    </div>
+</div>
+
+
+<!--轮播图 副本 (images2)-->
+if ($item['images2']) $item['images2'] = $this->getImagesUrl($item['images2']);
+<div class="form-group">
+    <label class="col-sm-2 control-label">轮播图 副本 <p
+            style="font-size: 4px;color: red;">
+        建议尺寸750*400
+        <br>
+        第一个为展示图
+    </p></label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($images0000002)">
+            <ul id="photos-goods-0000002" class="pic-list list-unstyled form-inline">
+                <foreach name="images0000002" item="vo">
+                    <li id="saved-goods-image-0000002-{$key}">
+                        <div style="float:left; width:80px;">
+                            <input id="photo-goods-0000002-{$key}" type="hidden" name="images0000002[]" value="{$vo}">
+                            <img id="photo-goods-0000002-{$key}-preview" src="{:cmf_get_image_preview_url($vo)}"
+                                 width="80" onclick="parent.imagePreviewDialog(this.src);">
+                            <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000002-{$key}');">替换</a>
+                            <a href="javascript:(function(){$('#saved-goods-image-0000002-{$key}').remove();})();">移除</a>
+                        </div>
+                    </li>
+                </foreach>
+            </ul>
+            <else/>
+            <ul id="photos-goods-0000002" class="pic-list list-unstyled form-inline">
+                <li id="saved-goods-image-0000002">
+                    <div style="float:left; width:80px;">
+                    </div>
+                </li>
+            </ul>
+        </if>
+        <a href="javascript:uploadMultiImage('图片上传','#photos-goods-0000002','photos-goods-item-tpl-0000002');"
+           class="btn btn-sm btn-default">选择图片</a>
+        <script type="text/html" id="photos-goods-item-tpl-0000002">
+            <li id="saved-goods-image-0000002-{id}">
+                <div style="float:left; width:80px;">
+                    <input id="photo-goods-0000002-{id}" type="hidden" name="images0000002[]" value="{filepath}">
+                    <img id="photo-goods-0000002-{id}-preview" src="{url}" width="80"
+                         onclick="imagePreviewDialog(this.src);">
+                    <a href="javascript:uploadOneImage('图片上传','#photo-goods-0000002-{id}');">替换</a>
+                    <a href="javascript:(function(){$('#saved-goods-image-0000002-{id}').remove();})();">移除</a>
+                </div>
+            </li>
+        </script>
+    </div>
+</div>
+
+<!--下拉框-类型 (gender)(性别写死) 男/女 -->
+<div class="form-group">
+    <label class="col-sm-2 control-label">性别:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <select name="gender" lay-search>
+            <option value="男"
+            <if condition="$gender eq '男' ">selected</if>
+            >男</option>
+
+            <option value="女"
+            <if condition="$gender eq '女' ">selected</if>
+            >女</option>
+        </select>
+    </div>
+</div>
+
+<!--下拉框-类型 (type)(type_list) 数组格式转给后台是key  展示的数组的值 -->
+<div class="form-group">
+    <label class="col-sm-2 control-label">类型:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($type)">
+            <select class="form-control post-params" name="type" lay-search>
+                <foreach name="type_list" item="vo" key="key">
+                    <option value="{$key}"
+                    <if condition="$type eq $key ">selected</if>
+                    >{$vo}</option>
+                </foreach>
+            </select>
+            <else/>
+            <select class="form-control post-params" name="type" lay-search>
+                <foreach name="type_list" item="vo" key="key">
+                    <option value="{$key}">{$vo}</option>
+                </foreach>
+            </select>
+        </if>
+    </div>
+</div>
+
+<!--下拉框-分类 (class_id)(class_list) 传给后台的是id值 展示的name -->
+<div class="form-group">
+    <label class="col-sm-2 control-label">分类:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($class_id)">
+            <select class="form-control post-params" name="class_id" lay-search>
+                <foreach name="class_list" item="vo" key="key">
+                    <option value="{$vo.id}"
+                    <if condition="$class_id eq $vo.id ">selected</if>
+                    >{$vo.name}</option>
+                </foreach>
+            </select>
+            <else/>
+            <select class="form-control post-params" name="class_id" lay-search>
+                <foreach name="class_list" item="vo" key="key">
+                    <option value="{$vo.id}">{$vo.name}</option>
+                </foreach>
+            </select>
+        </if>
+    </div>
+</div>
+
+<!-- 用户选择 (user_id)(user_list) 传给后台的是用户id值 展示的是id,nickname,phone-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">用户:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($user_id)">
+            <select class="form-control post-params" name="user_id" lay-search>
+                <foreach name="user_list" item="vo" key="key">
+                    <option value="{$vo.id}"
+                    <if condition="$user_id eq $vo.id ">selected</if>
+                    >(ID:{$vo.id})-{$vo.nickname}-{$vo.phone}</option>
+                </foreach>
+            </select>
+            <else/>
+            <select class="form-control post-params" name="user_id" lay-search>
+                <foreach name="user_list" item="vo" key="key">
+                    <option value="{$vo.id}">(ID:{$vo.id})-{$vo.nickname}-{$vo.phone}</option>
+                </foreach>
+            </select>
+        </if>
+    </div>
+</div>
+
+<!--下拉框3.0   二级联动下拉框,如二级不存在隐藏-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">分类:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <div class="layui-input-block col-md-5 col-sm-10">
+            <if condition="!empty($class_id)">
+                <select class="form-control post-params class_id" name="class_id" lay-search lay-filter="class_id">
+                    <foreach name="class_list" item="vo" key="key">
+                        <option value="{$vo.id}"
+                        <if condition="$class_id eq $vo.id ">selected</if>
+                        >{$vo.name}</option>
+                    </foreach>
+                </select>
+
+                <else/>
+                <select class="form-control post-params" name="class_id" lay-search lay-filter="class_id">
+                    <foreach name="class_list" item="vo" key="key">
+                        <option value="{$vo.id}">{$vo.name}</option>
+                    </foreach>
+                </select>
+            </if>
+        </div>
+
+        <div class="layui-input-block col-md-5 col-sm-10 second_class_id">
+            <select class="form-control post-params second_class" name="second_class_id" lay-search>
+            </select>
+        </div>
+    </div>
+
+    <!--    上级id 和编辑id-->
+    <!--   后台代码
+
+        字段:
+        second_class_id :二级分类id
+        class_id :分类id
+        search_class_id :用于搜索
+
+       public function get_class_list()
+       {
+        $params = $this->request->param();
+        $parent_id = $ShopGoodsClassModel->where('parent_id','=',0)->order('list_order,id desc')->value('id');//默认值
+        if ($params['class_id']) $parent_id = $params['class_id'];
+        $where   = [];
+        $where[] = ['parent_id', '=', $parent_id];
+        //查询信息
+        $data   = $CourseModel->where('id', '=', $params['id'])->find();
+        $result = $CourseClassModel
+            ->where($where)
+            ->select()
+            ->each(function ($item, $key) use ($data) {
+                //如果详情中,分类存在,回显
+                if ($data['second_class_id'] == $item['id']) $item['selected'] = 'selected';
+                return $item;
+            });
+        if (empty(count($result))) $this->error('暂无数据!');
+        $this->success("list", '', $result);
+       }
+
+
+       //find展示代码
+        $second_class_info = $CourseClassModel->where('id', '=', $item['second_class_id'])->find();
+        $class_info        = $CourseClassModel->where('id', '=', $item['class_id'])->find();
+        if ($second_class_info) $item['class_name'] = $second_class_info['name'];
+        if ($class_info) $item['class_name'] = $class_info['name'];
+        if ($second_class_info && $class_info) $item['class_name'] = $second_class_info['name'] . ' - ' . $class_info['name'];
+
+       //edit代码
+        if ($params['class_id']) $params['search_class_id'] = $params['class_id'];
+        if ($params['second_class_id']) $params['search_class_id'] = $params['second_class_id'];
+       -->
+
+    <input type="hidden" id="class_id" class="post-params" value="{$class_id|default=''}">
+    <input type="hidden" id="second_class_id" class="post-params" value="{$second_class_id|default=''}">
+    <input type="hidden" id="id" class="post-params" value="{$id|default=''}">
+    <script>
+        $(".second_class_id").hide();//默认隐藏二级分类
+
+        //加载页面自动执行
+        layui.use(['form', 'element'], function () {
+            var form = layui.form,
+                element = layui.element;
+
+            var class_id = $("#class_id").val();//当前分类id
+            var id = $("#id").val();
+
+            $.ajax({
+                url: "{:url('get_class_list')}",
+                type: "GET",
+                data: {
+                    'class_id': class_id,
+                    'id': id,
+                },
+                async: false,
+                success: function (res) {
+                    //console.log(res);
+                    if (res.code == 1) {
+                        $(".second_class_id").show();//二级分类展示
+                        List = res.data;
+                        var tmp = '<option value="">请选择</option>';
+                        for (var i in List) {
+                            // tmp += '<option value="' + List[i].name + '"   "selected=' + List[i].selected + '">' + List[i].name + '</option>';
+                            tmp += '<option value="' + List[i].id + '"  ' + List[i].selected + '>' + List[i].name + '</option>';
+                        }
+                        $(".second_class").html(tmp);//赋值一级分类下拉选择
+                    } else {
+                        $(".second_class_id").hide();//没有二级分类隐藏
+                        $("#second_class_id").val(0);//二级分类赋值0
+                    }
+
+                    form.render('select');
+                }
+            });
+
+
+            //一级选中执行
+            form.on('select(class_id)', function (data) {
+                console.log(data.elem); //得到select原始DOM对象
+                console.log(data.value); //得到被选中的值
+                $.ajax({
+                    url: "{:url('get_class_list')}",
+                    type: "GET",
+                    data: {
+                        'class_id': data.value
+                    },
+                    async: false,
+                    success: function (res) {
+                        if (res.code == 1) {
+                            $(".second_class_id").show();//展示二级分类
+                            List = res.data;
+                            var tmp = '<option value="">请选择</option>';
+                            for (var i in List) {
+                                tmp += '<option value="' + List[i].id + '"  ' + List[i].selected + '>' + List[i].name + '</option>';
+                            }
+                            $(".second_class").html(tmp);//赋值一级分类下拉选择
+                        } else {
+                            $(".second_class_id").hide();//二级分类隐藏
+                            $("#second_class_id").val(0);//二级分类赋值0
+                        }
+                        form.render('select');
+                    }
+                });
+            });
+        });
+    </script>
+</div>
+
+
+<!--下拉框4.0   二级联动多选框-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">所属学校:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($school_id)">
+            <select class="form-control post-params school_id" name="school_id" lay-search lay-filter="school_id">
+                <foreach name="shool_list" item="vo" key="key">
+                    <option value="{$vo.id}"
+                    <if condition="$school_id eq $vo.id ">selected</if>
+                    >{$vo.name}</option>
+                </foreach>
+            </select>
+
+            <else/>
+            <select class="form-control post-params school_id" name="school_id" lay-search lay-filter="school_id">
+                <foreach name="shool_list" item="vo" key="key">
+                    <option value="{$vo.id}">{$vo.name}</option>
+                </foreach>
+            </select>
+        </if>
+    </div>
+    <input type="hidden" id="goods_id" class="form-control post-params item-left" value="{$id|default=''}">
+    <script>
+        layui.use(['form', 'element'], function () {
+            var form = layui.form,
+                element = layui.element;
+
+
+            var school_id = $(".school_id").val();
+            var id = $("#goods_id").val();
+            console.log(school_id)
+
+
+            $.ajax({
+                url: "{:url('get_grade_list')}",
+                type: "GET",
+                data: {
+                    'school_id': school_id,
+                    'id': id,
+                },
+                async: false,
+                success: function (res) {
+                    //console.log(res);
+                    if (res.code == 1) {
+
+                        List = res.data;
+                        tmp = '';
+                        for (var i in List) {
+                            tmp += '<input type="checkbox"   name="grade[' + List[i].name + ']" title="' + List[i].name + '"  ' + List[i].selected + '>';
+                            // tmp += '<option value="' + List[i].name + '"  ' + List[i].selected + '>' + List[i].name + '</option>';
+                        }
+                        console.log(tmp);
+                        $(".grade").html(tmp);
+                    }
+                    form.render();
+                }
+            });
+
+
+            //选中select
+            form.on('select(school_id)', function (data) {
+                console.log(data.elem); //得到select原始DOM对象
+                console.log(data.value); //得到被选中的值
+                $.ajax({
+                    url: "{:url('get_grade_list')}",
+                    type: "GET",
+                    data: {
+                        'school_id': data.value
+                    },
+                    async: false,
+                    success: function (res) {
+                        //console.log(res);
+                        if (res.code == 1) {
+                            List = res.data;
+                            tmp = '';
+                            for (var i in List) {
+                                tmp += '<input type="checkbox"   name="grade[' + List[i].name + ']" title="' + List[i].name + '"  ' + List[i].selected + '>';
+                                // tmp += '<option value="' + List[i].name + '"  ' + List[i].selected + '>' + List[i].name + '</option>';
+                            }
+                            console.log(tmp);
+
+                            $(".grade").html(tmp);
+                        }
+                        form.render();
+
+                    }
+                });
+            });
+        });
+    </script>
+
+</div>
+
+<!--下拉框4.0  二级联动多选框-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">班级:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <span class="grade">
+
+        </span>
+    </div>
+</div>
+
+
+<!--视频文件-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">视频:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input id="file-wedding-00000001" class="form-control post-params" type="text" name="video"
+               readonly="readonly" value="{$video|default=''}" placeholder="请上传视频">
+        <notempty name="$video">
+            <a id="file-wedding-00000001-preview" href="{:cmf_get_file_download_url($video)}"
+               target="_blank">下载</a>
+        </notempty>
+        <a href="javascript:uploadOne('文件上传','#file-wedding-00000001','video');">上传</a>
+    </div>
+</div>
+
+
+<!--文件-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">视频:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input id="file-wedding-00000002" class="form-control post-params" type="text" name="video"
+               readonly="readonly" value="{$video|default=''}" placeholder="请上传视频">
+        <notempty name="$video">
+            <a id="file-wedding-00000002-preview" href="{:cmf_get_file_download_url($video)}"
+               target="_blank">下载</a>
+        </notempty>
+        <a href="javascript:uploadOne('文件上传','#file-wedding-00000002','file');">上传</a>
+    </div>
+</div>
+
+
+<!--radio单选-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">是否为团长:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="isset($is_team)">
+            <input type="radio" name="is_team" value="1"
+            <if condition="$is_team eq 1">checked</if>
+            title='是'>是
+            <input type="radio" name="is_team" value="0"
+            <if condition="$is_team eq 0">checked</if>
+            title='否'>否
+            <else/>
+            <input type="radio" name="is_team" value="1" checked title='是'>是
+            <input type="radio" name="is_team" value="0" title='否'>否
+        </if>
+    </div>
+</div>
+
+
+<!--radio单选 隐藏显示input-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">会员限购:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="isset($vip_goods)">
+            <input type="radio" name="vip_goods" onclick="showdiv()" value="1"
+            <if condition="$vip_goods eq 1">checked</if>
+            title='是'>是
+            <input type="radio" name="vip_goods" onclick="hidediv()" value="0"
+            <if condition="$vip_goods eq 0">checked</if>
+            title='否'>否
+            <else/>
+            <input type="radio" name="vip_goods" onclick="showdiv()" value="1" title='是'>是
+            <input type="radio" name="vip_goods" onclick="hidediv()" value="0" checked title='否'>否
+        </if>
+    </div>
+</div>
+
+
+<div class="form-group" id="vip_goods_number">
+    <label class="col-sm-2 control-label">限购数量:</label>
+    <div class="col-md-6 col-sm-10">
+        <input type="number" name="vip_goods_number" id="goods_number" class="form-control post-params item-left"
+               value="{$vip_goods_number|default=''}">
+
+        <input type="hidden" id="vip_goods_a"
+               value="{$vip_goods|default=''}">
+    </div>
+
+    <script>
+        function showdiv() {
+            document.getElementById('vip_goods_number').style.display = 'block';
+        }
+
+        function hidediv() {
+            document.getElementById('vip_goods_number').style.display = 'none';
+            document.getElementById('goods_number').value = '';
+        }
+
+        (function () {
+            var vip_goods = document.getElementById('vip_goods_a').value;
+            console.log(vip_goods)
+            if (vip_goods == 1) {
+                showdiv();
+            } else {
+                hidediv();
+            }
+        })();
+    </script>
+</div>
+
+
+<!--select下拉 显示隐藏input-->
+<span>
+<div class="form-group">
+    <label class="col-sm-2 control-label">商品类型:</label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <if condition="!empty($type)">
+            <select class="form-control post-params" name="type" lay-search lay-filter="type">
+                <foreach name="type_list" item="vo" key="key">
+                    <option value="{$key}"
+                    <if condition="$type eq $key ">selected</if>
+                    >{$vo}</option>
+                </foreach>
+            </select>
+            <else/>
+            <select class="form-control post-params" name="type" lay-search lay-filter="type">
+                <foreach name="type_list" item="vo" key="key">
+                    <option value="{$key}">{$vo}</option>
+                </foreach>
+            </select>
+        </if>
+    </div>
+</div>
+
+<div class="form-group" id="vip_goods_number">
+    <label class="col-sm-2 control-label">结束时间:</label>
+    <div class="col-md-6 col-sm-10">
+        <if condition="!empty($end_time)">
+            <input type="text" name="end_time" id="vip_goods" class="form-control post-params item-left js-date"
+                   value="{$end_time|date='Y-m-d'}">
+            <else/>
+            <input type="text" name="end_time" id="vip_goods" class="form-control post-params item-left js-date"
+                   value="{$end_time|default=''}">
+        </if>
+
+        <input type="hidden" id="vip_goods_a"
+               value="{$type|default=''}">
+    </div>
+
+    <script>
+        layui.use(['form', 'element'], function () {
+            var form = layui.form,
+                element = layui.element;
+            form.on('select(type)', function (data) {
+                console.log(data.elem); //得到select原始DOM对象
+                console.log(data.value); //得到被选中的值
+                if (data.value == 2) {
+                    showdiv();
+                } else {
+                    hidediv();
+                }
+            });
+        });
+
+        function showdiv() {
+            document.getElementById('vip_goods_number').style.display = 'block';
+        }
+
+        function hidediv() {
+            document.getElementById('vip_goods_number').style.display = 'none';
+            document.getElementById('vip_goods').value = '';
+        }
+
+        (function () {
+            var vip_goods = document.getElementById('vip_goods_a').value;
+            console.log(vip_goods)
+            if (vip_goods == 2) {
+                showdiv();
+            } else {
+                hidediv();
+            }
+        })();
+    </script>
+</div>
+</span>
+
+<!--二级下拉-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">商品分类:</label>
+    <div class="col-md-10 col-sm-10">
+        <div class="col-md-3 col-sm-10" style="margin-left: -15px">
+            <if condition="!empty($class)">
+                <select class="form-control post-params" name="class" id="class" onchange="classs()">
+                    <foreach name="class_array" item="vo" key="key">
+                        <option value="{$key}"
+                        <if condition="$class eq $key ">selected</if>
+                        >{$vo}</option>
+                    </foreach>
+                </select>
+
+                <else/>
+                <select class="form-control post-params" name="class" id="class" onchange="classs()">
+                    <foreach name="class_array" item="vo" key="key">
+                        <option value="{$key}">{$vo}</option>
+                    </foreach>
+                </select>
+            </if>
+        </div>
+
+        <div class="col-md-3 col-sm-10">
+            <input type="hidden" name="p_class_s" id="p_class_s" value="{$p_class|default=''}">
+            <select class="form-control post-params" name="p_class" id="p_class">
+                <option value="">暂无分类</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+
+        function classs() {
+            var pid = $("#class").val();
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/shop_goods/find_goods_p_class_list')}",
+                data: {
+                    pid: pid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择分类" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                    }
+                    //控制台测试
+                    $("#p_class").html(name);
+                    //将值返回到框内
+                }
+            });
+        }
+
+        (function () {
+            var pid = $("#class").val();
+            var p_class_s = $("#p_class_s").val();
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/shop_goods/find_goods_p_class_list')}",
+                data: {
+                    pid: pid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择分类" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        if (p_class_s == all[i].id) {
+                            name += "<option value='" + all[i].id + "' selected>" + all[i].name + "</option>";
+                        } else {
+                            name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                        }
+                    }
+                    //控制台测试
+                    $("#p_class").html(name);
+                    //将值返回到框内
+                }
+            });
+        })();
+    </script>
+</div>
+
+
+<!--三级地区下拉-->
+<div class="form-group">
+    <label class="col-sm-2 control-label">地区:</label>
+    <div class="col-md-10 col-sm-10">
+        <div class="col-md-3 col-sm-10" style="margin-left: -15px">
+            <if condition="!empty($item['province_id'])">
+                <select class="form-control post-params" name="province_id" id="province" onchange="citys()">
+                    <foreach name="province_array" item="vo" key="key">
+                        <option value="{$vo.id}"
+                        <if condition="$item['province_id'] eq $vo.id ">selected</if>
+                        >{$vo.name}</option>
+                    </foreach>
+                </select>
+
+                <else/>
+                <select class="form-control post-params" name="province_id" id="province" onchange="citys()">
+                    <foreach name="province_array" item="vo" key="key">
+                        <option value="{$vo.id}">{$vo.name}</option>
+                    </foreach>
+                </select>
+            </if>
+        </div>
+
+        <div class="col-md-3 col-sm-10">
+            <input type="hidden" name="p_city" id="p_city" value="{$item.city_id|default=''}">
+            <select class="form-control post-params" name="city_id" id="city" onchange="districts()" required
+                    lay-search>
+                <option value="">选择地区</option>
+            </select>
+        </div>
+
+
+        <div class="col-md-3 col-sm-10">
+            <input type="hidden" name="p_area" id="p_area" value="{$item.area_id|default=''}">
+            <select class="form-control post-params" name="area_id" id="area" required lay-search>
+                <option value="">选择地区</option>
+            </select>
+        </div>
+
+
+    </div>
+
+    <script>
+
+
+        // 三级联动后台使用
+        // public function area()
+        // {
+        //     $pid  = $this->request->param('pid');
+        //     $area = Db::name('region')->where('parent_id', $pid)->select();
+        //     $this->success('list', $area);
+        // }
+
+        function citys() {
+            var pid = $("#province").val();
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/public/area')}",
+                data: {
+                    pid: pid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择地区" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                    }
+                    //控制台测试
+                    $("#city").html(name);
+                    //将值返回到框内
+                }
+            });
+        }
+
+        function districts() {
+            var pid = $("#city").val();
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/public/area')}",
+                data: {
+                    pid: pid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择地区" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                    }
+                    //控制台测试
+                    $("#area").html(name);
+                    //将值返回到框内
+                }
+            });
+        }
+
+        (function () {
+            var pid = $("#province").val();
+            var p_class_s = $("#p_city").val();
+
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/public/area')}",
+                data: {
+                    pid: pid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择地区" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        if (p_class_s == all[i].id) {
+                            name += "<option value='" + all[i].id + "' selected>" + all[i].name + "</option>";
+                        } else {
+                            name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                        }
+                    }
+                    console.log(name)
+                    //控制台测试
+                    $("#city").html(name);
+
+                    //将值返回到框内
+                }
+            });
+
+            //三级显示
+            var spid = $("#p_city").val();
+            var sp_class_s = $("#p_area").val();
+            $.ajax({
+                type: 'POST',
+                url: "{:url('/api/wxapp/public/area')}",
+                data: {
+                    pid: spid
+                    //将name值在赋给一个名字为names后面接收就要接收$names=$_POST[‘names’];这个样子。
+                },
+                dataType: 'json',
+                success: function (data) {
+                    var all = data.data;
+                    var name = "<option value=''>" + "选择地区" + "</option>";
+                    for (var i = 0; i < all.length; i++) {
+                        if (sp_class_s == all[i].id) {
+                            name += "<option value='" + all[i].id + "' selected>" + all[i].name + "</option>";
+                        } else {
+                            name += "<option value='" + all[i].id + "'>" + all[i].name + "</option>";
+                        }
+                    }
+                    //控制台测试
+                    $("#area").html(name);
+                    //将值返回到框内
+                }
+            });
+        })();
+    </script>
+</div>
+
+
+<!--经纬度选取位置-->
+<div>
+    <div class="form-group">
+        <div class="layui-form-item">
+            <label class="col-sm-2 control-label">地区:</label>
+            <div class="col-md-6 col-sm-10" style="z-index: 2000!important;">
+                <div class="layui-inline">
+                    <select name="province" class="province" lay-verify="required" lay-search lay-filter="province">
+                        <option value="{$province}">{$p_name}</option>
+                    </select>
+                </div>
+                <div class="layui-inline">
+                    <select name="city" class="city" lay-verify="required" lay-search lay-filter="city">
+                        <option value="{$city}">{$c_name}</option>
+                    </select>
+                </div>
+                <div class="layui-inline">
+                    <select name="county" class="district" lay-verify="required" lay-search>
+                        <option value="{$county}">{$co_name}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-2 control-label">地址</label>
+        <div class="col-md-6 col-sm-10">
+            <div style="display: flex;">
+                <input type="text" class="form-control post-params" name="address" id="address"
+                       placeholder="请输入详细地址" required
+                       value="{$address}" onblur="searchAddress()">
+                <a class="btn btn-primary" href="javascript:;" style="margin-left: 10px;"
+                   onclick="searchAddress()">搜索</a>
+            </div>
+            <div id="container" style="margin-top:10px;width:600px;height:300px;"></div>
+        </div>
+    </div>
+    <div class="form-group">
+        <!-- sql
+          CREATE TABLE `cmf_lnglat` (
+          `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+          `name` varchar(50) DEFAULT NULL COMMENT '学校名称',
+          `address` varchar(255) DEFAULT NULL COMMENT '地址描述',
+          `lnglat` varchar(255) DEFAULT NULL COMMENT '经纬度',
+          `create_time` int(11) DEFAULT NULL,
+          `province` varchar(255) DEFAULT NULL,
+          `city` varchar(255) DEFAULT NULL,
+          `county` varchar(255) DEFAULT NULL,
+          `p_name` varchar(255) DEFAULT NULL,
+          `c_name` varchar(255) DEFAULT NULL,
+          `co_name` varchar(255) DEFAULT NULL,
+          `lng` varchar(255) DEFAULT NULL,
+          `lat` varchar(255) DEFAULT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8 COMMENT='学校管理';
+          -->
+        <!--  控制器
+              edit:方法回显
+                $lnglat             = explode(',', $toArray['lnglat']);
+                $toArray['lng']     = $lnglat[0];
+                $toArray['lat']     = $lnglat[1];
+                $toArray['p_name']  = Db::name('region')->where(['code' => $toArray['province']])->value('name');
+                $toArray['c_name']  = Db::name('region')->where(['code' => $toArray['city']])->value('name');
+                $toArray['co_name'] = Db::name('region')->where(['code' => $toArray['county']])->value('name');
+
+
+       ----- 插入处理数据方法 和上面回显二选一
+             edit_post方法:
+                $lnglat            = explode(',', $params['lnglat']);
+                $params['lng']     = $lnglat[0];
+                $params['lat']     = $lnglat[1];
+                $params['p_name']  = Db::name('region')->where(['code' => $params['province']])->value('name');
+                $params['c_name']  = Db::name('region')->where(['code' => $params['city']])->value('name');
+                $params['co_name'] = Db::name('region')->where(['code' => $params['county']])->value('name');
+
+    本控制器增加三个方法
+         public function getArea()
+            {
+                if (cache('admin_region_list')) {
+                    $area = cache('admin_region_list');
+                } else {
+                    $area = Db::name('region')->where('parent_id', '=', 10000000)->field('name,code')->select()->each(function ($item, $key) {
+                        $item['cityList'] = Db::name("region")->where(['parent_id' => $item['id']])->field('name,code')->select()->each(function ($item1, $key) {
+                            $item1['areaList'] = Db::name("region")->where(['parent_id' => $item1['id']])->field('name,code')->select()->each(function ($item2, $key) {
+                                return $item2;
+                            });
+                            return $item1;
+                        });
+                        return $item;
+                    });
+                    cache("admin_region_list", $area);
+                }
+                $this->success('list', '', $area);
+            }
+          public function reverse_address_i()
+            {   //经纬度转地址
+                $lnglat = $this->request->param('lnglat');
+                $url    = "https://apis.map.qq.com/ws/geocoder/v1/?location={$lnglat}&key=GGVBZ-DUV6J-N33FQ-FX3AE-HTJ56-N6FDP";//&get_poi=1 附近信息
+                $result = file_get_contents($url);
+                $result = json_decode($result, true);
+                $this->success('', '', $result['result']['formatted_addresses']['recommend']);
+            }
+
+            public function search_address_i()
+            {   //地址转经纬度
+                $address  = $this->request->param('address');
+                $url      = "https://apis.map.qq.com/ws/geocoder/v1/?key=GGVBZ-DUV6J-N33FQ-FX3AE-HTJ56-N6FDP&address={$address}";
+                $result   = file_get_contents($url);
+                $result   = json_decode($result, true);
+                $location = $result['result']['location'];
+                $this->success('', '', $location);
+            }
+
+        计算距离
+        $field_lat = 'lat';// 数据库字段名 - 纬度
+        $field_lng = 'lng';// 数据库字段名 - 经度
+        $lat       = $params['lat'];
+        $lng       = $params['lng'];
+        $field     = '*';
+        $order     = 'id desc';
+        if (!empty($lat) && !empty($lng)) {
+            $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance";
+            $order = 'distance asc';
+        }
+
+        $item['distance']  = '0km';
+        if ($item['distance']) $item['distance'] = round($item['distance'] / 100, 2) . 'km';
+
+         -->
+
+        <label class="col-sm-2 control-label">经纬度</label>
+        <input type="hidden" name="lng" value="{$lng}" id="lng">
+        <input type="hidden" name="lat" value="{$lat}" id="lat">
+        <div class="col-md-6 col-sm-10">
+            <input type="text" class="form-control post-params" id="lnglat" name="lnglat" placeholder="" readonly
+                   required
+                   value="{$lnglat}">
+        </div>
+
+        <script src="https://map.qq.com/api/gljs?v=1.exp&key=XQABZ-Z6GWP-OWEDN-V3K2Y-W43D6-D4B5P"></script>
+        <script>
+            //定义地图中心点坐标
+
+            var already_lat = $("#lat").val();
+            var already_lng = $("#lng").val();
+
+            if (already_lat == '') {
+                already_lat = 39.916706;
+                already_lng = 116.403119;
+            }
+            var center = new TMap.LatLng(already_lat, already_lng);
+            //定义map变量，调用 TMap.Map() 构造函数创建地图
+            var map = new TMap.Map(document.getElementById('container'), {
+                center: center,//设置地图中心点坐标
+                zoom: 17, //设置地图缩放级别
+                viewMode: '3D'
+            });
+            let markerLayer = new TMap.MultiMarker({
+                id: 'marker-layer',
+                map: map
+            });
+            var clickHandler = function (evt) {
+                var lat = evt.latLng.getLat().toFixed(6);
+                var lng = evt.latLng.getLng().toFixed(6);
+                $("#lnglat").val(lng + "," + lat);
+                removeMarker("search_res");
+                addMarker(new TMap.LatLng(lat, lng), "search_res");
+
+                let url = "{:url('reverse_address_i')}";
+                $.get(url, {lnglat: lat + "," + lng}, function (res) {
+                    //debugger;
+                    $("#address").val(res.data);
+                });
+            };
+            map.on("click", clickHandler);
+
+            function addMarker(latLng, id) {
+                markerLayer.add({
+                    id: id,
+                    position: latLng
+                });
+                let lng = latLng.lng;
+                let lat = latLng.lat;
+
+
+                map.setCenter(new TMap.LatLng(lat, lng)); // 坐标为天安门
+            }
+
+            //移除marker事件
+            function removeMarker(id) {
+                markerLayer.remove(id)
+            }
+
+            function searchAddress() {
+                var province = $(".province option:selected").text();
+                var city = $(".city option:selected").text();
+                var district = $(".district option:selected").text();
+
+                if (province == '省份') {
+                    layer.msg('请选择地区');
+                    return;
+                }
+                if (city == '请选择' || district == '请选择') {
+                    layer.msg('请选择地区');
+                    return;
+                }
+
+                let address = $("#address").val();
+                var full_address = province + city + district + address;
+                let url = "{:url('search_address_i')}";
+                $.get(url, {address: full_address}, function (res) {
+                    // debugger;
+                    let location = res.data;
+                    $("#lnglat").val(location.lng + "," + location.lat);
+                    removeMarker("search_res");
+                    addMarker(new TMap.LatLng(location.lat, location.lng), "search_res");
+                });
+            }
+
+        </script>
+
+
+        <!--地区三级联动 layui-->
+        <script>
+            layui.use(['form', 'element'], function () {
+                var form = layui.form,
+                    element = layui.element;
+                var provinceList;
+                $.ajax({
+                    url: "{:url('getArea')}",
+                    type: "GET",
+                    async: false,
+                    success: function (res) {
+                        //console.log(res);
+                        if (res.code == 1) {
+                            provinceList = res.data;
+                        } else {
+                            layer.msg(res.msg, {icon: 7});
+                        }
+                    }
+                });
+
+                var province = $(".province");
+
+                //初始将省份数据赋予
+                for (var i = 0; i < provinceList.length; i++) {
+                    addEle(province, provinceList[i].name, provinceList[i].code);
+                }
+
+                //向select中 追加内容
+                function addEle(ele, value, code) {
+                    var optionStr = "";
+                    optionStr = "<option value=" + code + " >" + value + "</option>";
+                    ele.append(optionStr);
+                }
+
+                //重新渲染select
+                form.render('select');
+
+                //移除select中所有项
+                function removeEle(ele) {
+                    ele.find("option").remove();
+                    var optionStar = "<option value=''>" + "请选择" + "</option>";
+                    ele.append(optionStar);
+                }
+
+                var provinceText,
+                    cityText,
+                    cityItem;
+                //选定省份后 将该省份的数据读取追加上
+                form.on('select(province)', function (data) {
+                    console.log(data);
+                    var city = $(data.elem).parents(".layui-form-item").find(".city"),
+                        district = $(data.elem).parents(".layui-form-item").find(".district");
+                    provinceText = data.value;
+
+                    $.each(provinceList, function (i, item) {
+                        if (provinceText == item.code) {
+                            cityItem = i;
+                            return cityItem;
+                        }
+                    });
+                    removeEle(city);
+                    removeEle(district);
+                    $.each(provinceList[cityItem].cityList, function (i, item) {
+                        addEle(city, item.name, item.code);
+                    })
+                    form.render('select');
+                })
+
+                //选定后 将对应的数据读取追加上
+                form.on('select(city)', function (data) {
+                    var district = $(data.elem).parents(".layui-form-item").find(".district");
+                    cityText = data.value;
+                    removeEle(district);
+                    $.each(provinceList, function (i, item) {
+                        if (provinceText == item.code) {
+                            cityItem = i;
+                            return cityItem;
+                        }
+                    });
+                    $.each(provinceList[cityItem].cityList, function (i, item) {
+                        if (cityText == item.code) {
+                            for (var n = 0; n < item.areaList.length; n++) {
+                                addEle(district, item.areaList[n]['name'], item.areaList[n]['code']);
+                            }
+                        }
+                    })
+                    form.render('select');
+                })
+            })
+        </script>
+    </div>
+</div>
+
+
+
+
+
