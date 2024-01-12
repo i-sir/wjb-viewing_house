@@ -166,13 +166,12 @@ class AdminIndexController extends PluginAdminBaseController
         $http_type         = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')) ? 'https://' : 'http://';
         $domain_url        = $http_type . $_SERVER['SERVER_NAME'];
 
-        //回去url地址
-        if ($domain_url == cmf_config('domain_name')) $visit_url = $local_domain_name;//线上访问本地
-        if ($domain_url == cmf_config('local_domain_name')) $visit_url = $domain_name_url;//本地访问线上
-
-        dump( $domain_url);
-        dump( $visit_url);
-        exit();
+        //回调url地址
+        if ($domain_url == cmf_config('local_domain_name')){
+            $visit_url = $domain_name_url;//本地访问线上
+        }else{
+            $visit_url = $local_domain_name;//线上访问本地
+        }
 
         //存入数据库
         if (isset($parm['model_name']) && $parm['model_name']) Db::name('form_model')->insert(['json_params' => serialize($parm), 'type' => 1]);
