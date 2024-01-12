@@ -174,8 +174,9 @@ class MemberRechargeController extends AuthController
             $map[]         = ['id', '=', $params['recharge_id']];
             $recharge_info = $MemberRechargeInit->get_find($map);
             if (empty($recharge_info)) $this->error('信息错误!!');
-            $params['balance'] = $recharge_info['balance'];
-            $params['amount']  = $recharge_info['price'];
+            $params['balance']      = $recharge_info['balance'];
+            $params['give_balance'] = $recharge_info['give_balance'];
+            $params['amount']       = $recharge_info['price'];
         }
 
         //自定义金额充值

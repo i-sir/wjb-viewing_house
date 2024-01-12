@@ -46,7 +46,6 @@ class MemberModel extends Model
     {
         $MemberModel = new \initmodel\MemberModel();//用户管理
 
-
         $member_info = $MemberModel->where('id', '=', $user_id)->find();
         if ($balance <= 0) return;
 

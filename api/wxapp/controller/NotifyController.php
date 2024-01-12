@@ -137,8 +137,6 @@ class NotifyController extends AuthController
         $order_num = $order_pay['order_num'];
 
 
-
-
         /**
          * 查询订单条件
          */
@@ -179,14 +177,14 @@ class NotifyController extends AuthController
 
             //给用户充值
             $remark = "操作人[{$order['user_id']}];操作说明[充值余额];操作类型[增加用户余额];";//管理备注
-            $MemberModel->inc_balance($order['user_id'], $order['before'], '充值余额', $remark, $order['id'], $order['order_num'], 20);
+            $MemberModel->inc_balance($order['user_id'], $order['balance'] + $order['give_balance'], '充值余额', $remark, $order['id'], $order['order_num'], 20);
         }
 
 
         $data['time'] = time();
         $OrderPayModel->where('pay_num', '=', $pay_num)->strict(false)->update([
             'pay_time'  => time(),
-            'trade_num' => $transaction_id ?? cmf_order_sn(15),
+            'trade_num' => $transaction_id ?? '3200'.cmf_order_sn(15),
             'status'    => 2,
             'notify'    => serialize($data)
         ]);
