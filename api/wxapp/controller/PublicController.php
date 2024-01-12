@@ -92,7 +92,6 @@ class PublicController extends AuthController
     }
 
 
-
     /**
      * 查询系统配置信息
      * @OA\Get(
@@ -102,7 +101,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/find_setting
+     * http://viewing.site:41113/api/wxapp/public/find_setting
      *
      */
     public function find_setting()
@@ -170,7 +169,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/find_agreement_list
+     * http://viewing.site:41113/api/wxapp/public/find_agreement_list
      *
      */
     public function find_agreement_list()
@@ -216,7 +215,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/upload_asset
+     * http://viewing.site:41113/api/wxapp/public/upload_asset
      *
      */
     public function upload_asset()
@@ -266,7 +265,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/find_slide
+     * http://viewing.site:41113/api/wxapp/public/find_slide
      *
      */
     public function find_slide()
@@ -312,7 +311,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/find_navs
+     * http://viewing.site:41113/api/wxapp/public/find_navs
      *
      */
     public function find_navs()
@@ -374,7 +373,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/wx_app_login
+     * http://viewing.site:41113/api/wxapp/public/wx_app_login
      *
      */
     public function wx_app_login()
@@ -464,7 +463,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/wx_app_silent_login
+     * http://viewing.site:41113/api/wxapp/public/wx_app_silent_login
      *
      */
     public function wx_app_silent_login()
@@ -566,7 +565,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/wx_app_phone
+     * http://viewing.site:41113/api/wxapp/public/wx_app_phone
      *
      */
     public function wx_app_phone()
@@ -658,7 +657,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *  http://w.site/api/wxapp/public/wx_app_phone2
+     *  http://viewing.site:41113/api/wxapp/public/wx_app_phone2
      *
      */
     public function wx_app_phone2()
@@ -754,7 +753,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/h5_login
+     * http://viewing.site:41113/api/wxapp/public/h5_login
      *
      */
     public function h5_login()
@@ -833,7 +832,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/get_js_sign
+     * http://viewing.site:41113/api/wxapp/public/get_js_sign
      *
      */
     public function get_js_sign()
@@ -884,7 +883,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/wx_qrcode
+     * http://viewing.site:41113/api/wxapp/public/wx_qrcode
      *
      */
     public function wx_qrcode()
@@ -1027,7 +1026,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *  http://w.site/api/wxapp/public/add_user_pass
+     *  http://viewing.site:41113/api/wxapp/public/add_user_pass
      *
      */
     public function add_user_pass()
@@ -1104,7 +1103,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *  http://w.site/api/wxapp/public/pass_login
+     *  http://viewing.site:41113/api/wxapp/public/pass_login
      *
      */
     public function pass_login()
@@ -1167,7 +1166,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/sms_login
+     * http://viewing.site:41113/api/wxapp/public/sms_login
      *
      */
     public function sms_login()
@@ -1219,7 +1218,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/send_sms
+     * http://viewing.site:41113/api/wxapp/public/send_sms
      *
      */
     public function send_sms()
@@ -1258,7 +1257,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/public/find_area
+     * http://viewing.site:41113/api/wxapp/public/find_area
      *
      */
     public function find_area()
@@ -1318,7 +1317,7 @@ class PublicController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *  http://w.site/api/wxapp/public/translate
+     *  http://viewing.site:41113/api/wxapp/public/translate
      *
      */
     public function translate()

@@ -148,7 +148,7 @@ class MemberController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *  http://w.site/api/wxapp/member/update_member?openid=1&nickname=11
+     *  http://viewing.site:41113/api/wxapp/member/update_member?openid=1&nickname=11
      *
      */
     public function update_member()
@@ -399,8 +399,8 @@ class MemberController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * https://kf016.aulod.com/api/wxapp/member/poster
-     * http://w.site/api/wxapp/member/poster
+     * https://kf169.aulod.com/api/wxapp/member/poster
+     * http://viewing.site:41113/api/wxapp/member/poster
      *
      */
     public function poster()

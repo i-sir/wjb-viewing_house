@@ -27,7 +27,7 @@ class TaskController
 
     /**
      * 执行定时任务
-     * http://w.site/api/wxapp/task/index
+     * http://viewing.site:41113/api/wxapp/task/index
      * @return void
      */
     public function index()

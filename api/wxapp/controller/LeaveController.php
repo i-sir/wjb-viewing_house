@@ -36,27 +36,6 @@ class LeaveController extends AuthController
      *     ),
      *
      *
-     *    @OA\Parameter(
-     *         name="phone",
-     *         in="query",
-     *         description="手机号 (选)",
-     *         required=false,
-     *         @OA\Schema(
-     *             type="string",
-     *         )
-     *     ),
-     *
-     *
-     *     @OA\Parameter(
-     *         name="title",
-     *         in="query",
-     *         description="标题 (选)",
-     *         required=false,
-     *         @OA\Schema(
-     *             type="string",
-     *         )
-     *     ),
-     *
      *
      *     @OA\Parameter(
      *         name="content",
@@ -69,12 +48,23 @@ class LeaveController extends AuthController
      *     ),
      *
      *
+     *     @OA\Parameter(
+     *         name="image",
+     *         in="query",
+     *         description="image 图片",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
      *     @OA\Response(response="200", description="An example resource"),
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * https://kf016.aulod.com/api/wxapp/leave/add_leave
-     * http://w.site/api/wxapp/leave/add_leave
+     * https://kf169.aulod.com/api/wxapp/leave/add_leave
+     * http://viewing.site:41113/api/wxapp/leave/add_leave
      *
      */
     public function add_leave()
@@ -84,7 +74,7 @@ class LeaveController extends AuthController
         $params['user_id']     = $this->user_id;
         $params['create_time'] = time();
         $result                = Db::name('leave')->strict(false)->insert($params);
-        $this->success('成功', $result);  
+        $this->success('成功', $result);
     }
 
 }

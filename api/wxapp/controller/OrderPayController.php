@@ -49,7 +49,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/wx_pay_mini
+     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_mini
      *
      */
     public function wx_pay_mini()
@@ -114,7 +114,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/wx_pay_mp
+     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_mp
      *
      */
     public function wx_pay_mp()
@@ -150,7 +150,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/wx_pay_app
+     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_app
      *
      */
     public function wx_pay_app()
@@ -197,7 +197,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/wx_pay_refund
+     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_refund
      *
      *
      */
@@ -217,7 +217,7 @@ class OrderPayController extends AuthController
      *
      * @return void
      *
-     * http://w.site/api/wxapp/order_pay/wx_pay_refund_test
+     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_refund_test
      *
      * order_num 订单号
      * amount 退款金额
@@ -246,7 +246,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/ali_pay_app
+     * http://viewing.site:41113/api/wxapp/order_pay/ali_pay_app
      *
      *
      */
@@ -292,7 +292,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://w.site/api/wxapp/order_pay/ali_pay_refund
+     * http://viewing.site:41113/api/wxapp/order_pay/ali_pay_refund
      *
      *
      */
@@ -322,7 +322,7 @@ class OrderPayController extends AuthController
     /**
      * 支付宝转账
      * @return void
-     * http://w.site/api/wxapp/order_pay/ali_transfer_accounts
+     * http://viewing.site:41113/api/wxapp/order_pay/ali_transfer_accounts
      */
     public function ali_transfer_accounts()
     {
