@@ -170,6 +170,9 @@ class AdminIndexController extends PluginAdminBaseController
         if ($domain_url == cmf_config('domain_name')) $visit_url = $local_domain_name;//线上访问本地
         if ($domain_url == cmf_config('local_domain_name')) $visit_url = $domain_name_url;//本地访问线上
 
+        dump( $domain_url);
+        dump( $visit_url);
+        exit();
 
         //存入数据库
         if (isset($parm['model_name']) && $parm['model_name']) Db::name('form_model')->insert(['json_params' => serialize($parm), 'type' => 1]);

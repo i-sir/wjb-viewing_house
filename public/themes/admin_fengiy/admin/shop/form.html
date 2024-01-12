@@ -1,0 +1,247 @@
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">类型:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="type" class="form-control post-params item-left"
+                        value="{$type|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">店铺名字:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="name" class="form-control post-params item-left"
+                        value="{$name|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">logo:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                                <input type="hidden" class="form-control post-params item-left" name="logo_image"  id="photo-0000003"  
+                           value="{$logo_image}">
+<if condition='!empty($logo_image)'>
+<a href="javascript:imagePreviewDialog('{:cmf_get_asset_url($logo_image)}');">
+<img src='{:cmf_get_image_preview_url($logo_image)}' id='photo-0000003-preview' style='width: 85px;height: 80px'>
+</a>
+<else/>
+<img src='/static/images/default.png' id='photo-0000003-preview' style='width: 85px;height: 80px'>
+</if>
+<a href="javascript:uploadOneImage('图片上传','#photo-0000003','image');">上传</a>
+<a onclick="$('#photo-0000003-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#photo-0000003').val('');return false;">取消图片</a>
+
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">轮播图:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="images" class="form-control post-params item-left"
+                        value="{$images|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">手机号:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="phone" class="form-control post-params item-left"
+                        value="{$phone|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">营业时间:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="time" class="form-control post-params item-left"
+                        value="{$time|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">地址信息:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="address" class="form-control post-params item-left"
+                        value="{$address|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">经度:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="lat" class="form-control post-params item-left"
+                        value="{$lat|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">纬度:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="lng" class="form-control post-params item-left"
+                        value="{$lng|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">经纬度:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="lnglat" class="form-control post-params item-left"
+                        value="{$lnglat|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">省:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="province" class="form-control post-params item-left"
+                        value="{$province|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">市:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="city" class="form-control post-params item-left"
+                        value="{$city|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">区:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="county" class="form-control post-params item-left"
+                        value="{$county|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">p_name:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="p_name" class="form-control post-params item-left"
+                        value="{$p_name|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="c_name" class="form-control post-params item-left"
+                        value="{$c_name|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                            <input type="text" name="co_name" class="form-control post-params item-left"
+                        value="{$co_name|default=''}">
+            
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label class="col-sm-2 control-label">介绍:</label>
+        <div class="layui-input-block col-md-6 col-sm-10">
+
+                                <script type="text/plain" id="content" name="content">{:cmf_replace_content_file_url(htmlspecialchars_decode($content))}</script>
+                    <script type="text/javascript">
+                        //编辑器路径定义
+                        var editorURL = GV.WEB_ROOT;
+                    </script>
+                    <script type="text/javascript" src="/static/js/ueditor/ueditor.config.js"></script>
+                    <script type="text/javascript" src="/static/js/ueditor/ueditor.all.min.js"></script>
+                    <script type="text/javascript">
+                        $(function () {
+                            editorcontent = new baidu.editor.ui.Editor();
+                            editorcontent.render('content');
+                            try {
+                                editorcontent.sync();
+                            } catch (err) {
+                            }
+                        });
+                    </script>
+                
+
+        </div>
+    </div>
+
+
+
+
