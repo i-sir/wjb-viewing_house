@@ -85,7 +85,16 @@ class NotifyController extends AuthController
              * 充值余额
              */
             if ($order_pay['order_type'] == 2) {
+                $MemberRechargeOrderModel = new \initmodel\MemberRechargeOrderModel(); //充值记录  (ps:InitModel)
+                $MemberModel              = new \initmodel\MemberModel(); //会员管理  (ps:InitModel)
 
+                $order  = $MemberRechargeOrderModel->where($map)->find();
+                $result = $MemberRechargeOrderModel->where($map)->update($update);//更新订单状态
+
+
+                //给用户充值
+                $remark = "操作人[{$order['user_id']}];操作说明[充值余额];操作类型[增加用户余额];";//管理备注
+                $MemberModel->inc_balance($order['user_id'], $order['before'], '充值余额', $remark, $order['id'], $order['order_num'], 20);
             }
 
 
@@ -119,18 +128,22 @@ class NotifyController extends AuthController
     {
         $OrderPayModel = new \initmodel\OrderPayModel();//支付记录表
 
-        $params    = $this->request->param();
-        $order_num = $params['order_num'];
+        $params  = $this->request->param();
+        $pay_num = $params['pay_num'];
 
 
-        $order_pay = $OrderPayModel->where('pay_num', $order_num)->find();
+        $order_pay = $OrderPayModel->where('pay_num', $pay_num)->find();
+        //订单号
+        $order_num = $order_pay['order_num'];
+
+
 
 
         /**
          * 查询订单条件
          */
         $map   = [];
-        $map[] = ['order_num', '=', $order_pay['order_num']];
+        $map[] = ['order_num', '=', $order_num];
 
 
         /**
@@ -148,12 +161,30 @@ class NotifyController extends AuthController
          * 处理订单状态
          */
         if ($order_pay['order_type'] == 1) {
-            $order = $order_pay['order_num'];
+            $order  = $order_num;
+            $result = false;//更新订单状态
+        }
+
+
+        /**
+         * 充值余额
+         */
+        if ($order_pay['order_type'] == 2) {
+            $MemberRechargeOrderModel = new \initmodel\MemberRechargeOrderModel(); //充值记录  (ps:InitModel)
+            $MemberModel              = new \initmodel\MemberModel(); //会员管理  (ps:InitModel)
+
+            $order  = $MemberRechargeOrderModel->where($map)->find();
+            $result = $MemberRechargeOrderModel->where($map)->update($update);//更新订单状态
+
+
+            //给用户充值
+            $remark = "操作人[{$order['user_id']}];操作说明[充值余额];操作类型[增加用户余额];";//管理备注
+            $MemberModel->inc_balance($order['user_id'], $order['before'], '充值余额', $remark, $order['id'], $order['order_num'], 20);
         }
 
 
         $data['time'] = time();
-        $OrderPayModel->where('pay_num', '=', $order_num)->strict(false)->update([
+        $OrderPayModel->where('pay_num', '=', $pay_num)->strict(false)->update([
             'pay_time'  => time(),
             'trade_num' => $transaction_id ?? cmf_order_sn(15),
             'status'    => 2,
