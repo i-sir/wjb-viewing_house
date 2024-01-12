@@ -58,15 +58,14 @@ class ShopController extends BaseController
     }
 
 
-
     public function getArea()
     {
         if (cache('admin_region_list')) {
             $area = cache('admin_region_list');
         } else {
-            $area = Db::name('region')->where('parent_id', '=', 10000000)->field('name,code')->select()->each(function ($item, $key) {
-                $item['cityList'] = Db::name("region")->where(['parent_id' => $item['id']])->field('name,code')->select()->each(function ($item1, $key) {
-                    $item1['areaList'] = Db::name("region")->where(['parent_id' => $item1['id']])->field('name,code')->select()->each(function ($item2, $key) {
+            $area = Db::name('region')->where('parent_id', '=', 10000000)->field('id,name,code')->select()->each(function ($item, $key) {
+                $item['cityList'] = Db::name("region")->where(['parent_id' => $item['id']])->field('id,name,code')->select()->each(function ($item1, $key) {
+                    $item1['areaList'] = Db::name("region")->where(['parent_id' => $item1['id']])->field('id,name,code')->select()->each(function ($item2, $key) {
                         return $item2;
                     });
                     return $item1;
