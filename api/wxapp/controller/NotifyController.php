@@ -81,6 +81,14 @@ class NotifyController extends AuthController
             }
 
 
+            /**
+             * 充值余额
+             */
+            if ($order_pay['order_type'] == 2) {
+
+            }
+
+
             $data['time'] = time();
             $OrderPayModel->where('pay_num', '=', $pay_num)->strict(false)->update([
                 'pay_time'  => time(),
@@ -99,59 +107,6 @@ class NotifyController extends AuthController
 
         } else {
             Log::write('event_type:' . $data['event_type']);
-        }
-    }
-
-    /**
-     * /api/wxapp/notify/returnCallback
-     */
-    public function returnCallback()
-    {
-        $data = $this->request->param();
-        Log::write($data, 'returnCallback');
-    }
-
-    /**
-     * /api/wxapp/notify/aliPayNotify
-     * 支付宝回调
-     */
-    public function aliPayNotify()
-    {
-        $Pay = new PayController();
-
-        $pay_data = $Pay->ali_pay_notify();
-        if ($pay_data != 1) Log::write($pay_data['msg'], 'wx_pay_notify');
-
-        $data = $pay_data['date'];
-
-        if (in_array($data['trade_status'], ['TRADE_SUCCESS', 'TRADE_FINISHED'])) {
-
-            Log::write($data, '订单回调');
-
-            $order_num  = $data['out_trade_no'];
-            $pay_amount = $data['total_amount'];
-
-            $order_info = Db::name('shop_order')->where('order_num', $order_num)->find();
-
-            Log::write($order_info, 'order_info');
-            if (!empty($order_info)) {
-                if ($order_info['status'] == 1) {
-                    if ($order_info['amount'] != $pay_amount) {
-                        Log::write('金额错误', $order_num);
-                    } else {
-                        //支付完成更改订单状态
-                        Log::write('订单支付成功', $order_num);
-                    }
-                    ob_clean();
-                    return $Pay->ali_pay_success();
-                } else {
-                    Log::write('订单状态错误', $order_num);
-                }
-            } else {
-                Log::write('订单不存在', $order_num);
-            }
-        } else {
-            Log::write('trade_status:' . $data['trade_status']);
         }
     }
 

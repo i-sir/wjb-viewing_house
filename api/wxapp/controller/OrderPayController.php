@@ -91,7 +91,7 @@ class OrderPayController extends AuthController
         //查询订单信息
         $map   = [];
         $map[] = ['order_num', '=', $params['order_num']];
-        // if ($params['order_type'] == 1) $order = $ShopOrderModel->where($map)->find();
+        if ($params['order_type'] == 1) $order = $ShopOrderModel->where($map)->find();
         if ($params['order_type'] == 2) $order = $MemberRechargeOrderModel->where($map)->find();
 
 
@@ -122,7 +122,6 @@ class OrderPayController extends AuthController
             //扣除余额
             $MemberModel->dec_balance($this->user_id, $amount, '支付订单', $order['id'], $order['order_num'], 1);
 
-            return false;
 
             //更改订单状态
             $update = [
