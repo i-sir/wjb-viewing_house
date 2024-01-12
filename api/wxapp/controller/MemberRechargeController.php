@@ -13,8 +13,8 @@ namespace api\wxapp\controller;
  *     "create_time"             =>"2023-12-24 10:59:38",
  *     "version"                 =>"1.0",
  *     "use"                     => new \api\wxapp\controller\MemberRechargeController();
- *     "test_environment"        =>"http://shopbuy.site/api/wxapp/member_recharge/index",
- *     "official_environment"    =>"https://kf152.aulod.com/api/wxapp/member_recharge/index",
+ *     "test_environment"        =>"http://viewing.site:41113/api/wxapp/member_recharge/index",
+ *     "official_environment"    =>"https://kf169.aulod.com/api/wxapp/member_recharge/index",
  * )
  */
 
@@ -42,7 +42,7 @@ class MemberRechargeController extends AuthController
     /**
      * 默认接口
      * /api/wxapp/member_recharge/index
-     * https://kf152.aulod.com/api/wxapp/member_recharge/index
+     * https://kf169.aulod.com/api/wxapp/member_recharge/index
      */
     public function index()
     {
@@ -88,8 +88,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/find_recharge_list
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/find_recharge_list
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/find_recharge_list
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/find_recharge_list
      *
      */
     public function find_recharge_list()
@@ -155,8 +155,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/add_order
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/add_order
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/add_order
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/add_order
      *
      */
     public function add_order()
@@ -232,8 +232,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/find_block
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/find_block
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/find_block
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/find_block
      *
      */
     public function find_block()
@@ -291,8 +291,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/use_bind
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/use_bind
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/use_bind
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/use_bind
      *
      */
     public function use_bind()
@@ -368,8 +368,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/use_block
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/use_block
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/use_block
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/use_block
      *
      */
     public function use_block()
@@ -437,8 +437,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/block_list
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/block_list
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/block_list
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/block_list
      *
      */
     public function block_list()
@@ -482,8 +482,8 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/member_recharge/use_block_list
-     *   official_environment: https://kf152.aulod.com/api/wxapp/member_recharge/use_block_list
+     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/use_block_list
+     *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/use_block_list
      *
      */
     public function use_block_list()
