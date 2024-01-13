@@ -35,12 +35,6 @@
         <br>
         <div class="table-actions">
 
-            <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Shop/list_order_post')">
-                <button class="btn btn-success btn-sm js-ajax-submit" type="submit"
-                        data-action="{:url('list_order_post')}">
-                    排序
-                </button>
-            </if>
 
 
         </div>
@@ -49,9 +43,6 @@
         <table class="table table-hover table-bordered">
             <thead>
             <tr>
-                <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Shop/list_order_post')">
-                    <th style="width: 60px">排序</th>
-                </if>
                 <th style="width: 60px">ID</th>
                 <th style="width: 60px">类型</th>
                 <th style="width: 60px">店铺名字</th>
@@ -67,12 +58,6 @@
             <tbody>
             <foreach name="list" item="vo">
                 <tr>
-                    <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Shop/list_order_post')">
-                        <td>
-                            <input type="text" class="input input-order valid post-params" name="list_order[{$vo.id}]"
-                                   value="{$vo.list_order}">
-                        </td>
-                    </if>
                     <td>{$vo.id}</td>
                     <td>{$vo.type_text}</td>
                     <td>
