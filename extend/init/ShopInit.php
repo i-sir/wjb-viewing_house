@@ -233,7 +233,6 @@ class ShopInit extends Base
         $ShopModel = new \initmodel\ShopModel(); //店铺管理  (ps:InitModel)
         $item      = $this->get_find(["id" => $params["id"]]);
 
-
         $lnglat            = explode(',', $params['lnglat']);
         $params['lng']     = $lnglat[0];
         $params['lat']     = $lnglat[1];

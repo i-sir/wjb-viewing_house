@@ -198,6 +198,7 @@ class ShopController extends AuthController
         $params            = $this->request->param();
         $params["user_id"] = $this->user_id;
 
+
         $where   = [];
         $where[] = ["id", "=", $params["id"]];
 
@@ -212,7 +213,6 @@ class ShopController extends AuthController
             $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance";
         }
         $params['field'] = $field;
-
 
 
         $result = $ShopInit->get_find($where, $params);
