@@ -41,11 +41,10 @@ class ShopInit extends Base
     {
         $ShopModel = new \initmodel\ShopModel(); //店铺管理  (ps:InitModel)
 
-
         $result = $ShopModel
             ->where($where)
             ->order($order)
-            ->field($this->listField)
+            ->field($params['field'] ?? $this->findField)
             ->limit($params["limit"] ?? 10000)
             ->select()
             ->each(function ($item, $key) use ($params) {
@@ -55,9 +54,15 @@ class ShopInit extends Base
                 $item['is_recommend_text'] = $this->is_recommend[$item['is_recommend']];//首页推荐
 
 
+                //图片
                 if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
-
                 if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
+
+
+                //显示距离/km
+                if (empty($item['distance'])) $item['distance'] = '0km';
+                if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
+
 
 
                 if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
@@ -92,7 +97,7 @@ class ShopInit extends Base
         $result = $ShopModel
             ->where($where)
             ->order($order)
-            ->field($this->listField)
+            ->field($params['field'] ?? $this->findField)
             ->paginate(["list_rows" => $params["page_size"] ?? 15, "query" => $params])
             ->each(function ($item, $key) use ($params) {
 
@@ -102,9 +107,16 @@ class ShopInit extends Base
                 $item['is_recommend_text'] = $this->is_recommend[$item['is_recommend']];//首页推荐
 
 
+                //图片
                 if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
-
                 if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
+
+
+                //显示距离/km
+                if (empty($item['distance'])) $item['distance'] = '0km';
+                if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
+
+
 
                 if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
@@ -131,7 +143,7 @@ class ShopInit extends Base
         $ShopModel = new \initmodel\ShopModel(); //店铺管理  (ps:InitModel)
 
 
-        $item = $ShopModel->where($where)->field($this->findField)->find();
+        $item = $ShopModel->where($where)->field($params['field'] ?? $this->findField)->find();
 
         if (empty($item)) return false;
 
@@ -147,9 +159,18 @@ class ShopInit extends Base
 
         if (!$is_admin) {
             //api处理文件
+
+
+            //图片
+            if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
             if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
 
-            if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
+
+            //显示距离/km
+            if (empty($item['distance'])) $item['distance'] = '0km';
+            if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
+
+
 
             if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
