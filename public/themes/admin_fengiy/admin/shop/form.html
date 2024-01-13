@@ -24,11 +24,8 @@
 <div class="form-group">
     <label class="col-sm-2 control-label">店铺名字:</label>
     <div class="layui-input-block col-md-6 col-sm-10">
-
         <input type="text" name="name" class="form-control post-params item-left"
                value="{$name|default=''}">
-
-
     </div>
 </div>
 
@@ -107,6 +104,19 @@
 <!--               value="{$time|default=''}">-->
 <!--    </div>-->
 <!--</div>-->
+
+
+<div class="form-group">
+    <label class="col-sm-2 control-label">标签:
+    <p style="color: red;font-size: 12px;">请用,隔开</p>
+    </label>
+    <div class="layui-input-block col-md-6 col-sm-10">
+        <input type="text" name="tag" class="form-control post-params item-left"
+               value="{$tag|default=''}">
+    </div>
+</div>
+
+
 
 <!--经纬度选取位置-->
 <div>

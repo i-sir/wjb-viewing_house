@@ -60,6 +60,8 @@ class ShopInit extends Base
                 if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
 
 
+                if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
+
                 if ($params["is_export"]) {
                     //导出数据处理
                     $item["create_time"] = date("Y-m-d H:i:s", $item["create_time"]);
@@ -104,6 +106,7 @@ class ShopInit extends Base
 
                 if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
 
+                if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
                 return $item;
             });
@@ -147,6 +150,8 @@ class ShopInit extends Base
             if ($item['logo_image']) $item['logo_image'] = cmf_get_asset_url($item['logo_image']);
 
             if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
+
+            if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
 
         } else {
