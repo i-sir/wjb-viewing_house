@@ -12,30 +12,31 @@ class %InitName% extends Base
 {
 
     %init_field%
-    public $findField = '*';
-    public $listField = '*';
+    public $Field = '*';
+    public $Limit = 100000;
+    public $PageSize = 15;
+    public $Order = 'id desc';
 
 
 
         /**
         * 获取列表
         * @param $where 条件
-        * @param $order 排序
-        * @param $params 扩充参数
+        * @param $params 扩充参数 order=排序  field=过滤字段 limit=限制条数
         * @param $is_admin 访问类型
         * @return false|mixed
         */
-        public function get_list($where=[], $order='id desc', $params = [],$is_admin=false)
+        public function get_list($where=[], $params = [],$is_admin=false)
         {
             $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
             %member_model%
 
-
+            //查询数据
             $result = $%ModelName%
             ->where($where)
-            ->order($order)
-            ->field($this->listField)
-            ->limit($params["limit"] ?? 10000)
+            ->order($params['order'] ?? $this->Order)
+            ->field($params['field'] ?? $this->Field)
+            ->limit($params["limit"] ?? $this->Limit)
             ->select()
             ->%use%  {
 
@@ -65,26 +66,25 @@ class %InitName% extends Base
 
 
 
-        /**
+/**
         * 分页查询
         * @param $where 条件
-        * @param $order 排序
-        * @param $params 扩充参数
+        * @param $params 扩充参数 order=排序  field=过滤字段 page_size=每页条数
         * @param $is_admin 访问类型
         * @return mixed
         */
-        public function get_list_paginate($where=[], $order="id desc", $params = [], $is_admin = false)
+        public function get_list_paginate($where=[],  $params = [], $is_admin = false)
         {
                 $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
                 %member_model%
 
 
-
+                //查询数据
                 $result = $%ModelName%
                 ->where($where)
-                ->order($order)
-                ->field($this->listField)
-                ->paginate(["list_rows" => $params["page_size"] ?? 15, "query" => $params])
+                ->order($params['order'] ?? $this->Order)
+                ->field($params['field'] ?? $this->Field)
+                ->paginate(["list_rows" => $params["page_size"] ?? $this->PageSize, "query" => $params])
                 ->%use% {
 
 
@@ -107,11 +107,57 @@ class %InitName% extends Base
         return $result;
         }
 
+    /**
+    * 获取列表
+    * @param $where 条件
+    * @param $params 扩充参数 order=排序  field=过滤字段 limit=限制条数
+    * @param $is_admin 访问类型
+    * @return false|mixed
+    */
+    public function get_join_list($where=[], $params = [],$is_admin=false)
+    {
+        $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
+        %member_model%
+
+        //查询数据
+        $result = $%ModelName%
+            ->alias('a')
+            ->join('member b','a.user_id = b.id')
+            ->where($where)
+            ->order($params['order'] ?? $this->Order)
+            ->field($params['field'] ?? $this->Field)
+            ->limit($params["limit"] ?? $this->Limit)
+            ->select()
+            ->%use%  {
+
+                //处理数据
+                %init_field_text%
+
+                %find_images_list%
+                %find_image_list%
+
+                %user_info_list%
+
+
+                if ($params["is_export"]) {
+                //导出数据处理
+                $item["create_time"] = date("Y-m-d H:i:s", $item["create_time"]);
+                }
+
+            return $item;
+        });
+
+    if (!$is_admin && empty(count($result))) return false;
+
+    return $result;
+    }
+
+
 
         /**
         * 获取详情
         * @param $where 条件
-        * @param $params 扩充参数
+        * @param $params 扩充参数 field=过滤字段
         * @param $is_admin 是否为后台
         * @return false|mixed
         */
@@ -121,7 +167,12 @@ class %InitName% extends Base
             %member_model%
 
 
-            $item = $%ModelName%->where($where)->field($this->findField)->find();
+            //查询数据
+            $item = $%ModelName%
+                ->where($where)
+                ->field($params['field'] ?? $this->Field)
+                ->find();
+
 
             if (empty($item)) return false;
 
@@ -150,21 +201,20 @@ class %InitName% extends Base
 
 
 
-
-
         /**
         * 前端  编辑&添加
         * @param $params 参数
+        * @param $map where条件
         * @return void
         */
-        public function api_edit_post($params = [])
+        public function api_edit_post($params = [],$map=[])
         {
             $result = false;
 
             //处理共同数据
             %edit_images%
 
-            $result = $this->edit_post($params);//api提交
+            $result = $this->edit_post($params,$map);//api提交
 
             return $result;
         }
@@ -192,23 +242,29 @@ class %InitName% extends Base
         /**
         * 提交 编辑&添加
         * @param $params
+        * @param $map where条件
         * @return void
         */
-        public function edit_post($params)
+        public function edit_post($params,$map=[])
         {
             $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
             $item  = $this->get_find(["id"=>$params["id"]]);
 
 
             if (!empty($params["id"])) {
-            //编辑
-            $params["update_time"] = time();
-            $result                = $%ModelName%->strict(false)->update($params);
-            if($result) $result = $params["id"];
-            } else {
-            //添加
-            $params["create_time"] = time();
-            $result                = $%ModelName%->strict(false)->insert($params,true);
+                //如传入id,根据id编辑数据
+                $params["update_time"] = time();
+                $result                = $%ModelName%->strict(false)->update($params);
+                if($result) $result = $params["id"];
+            }elseif(!empty($map)){
+                //传入where条件,根据条件更新数据
+                $params["update_time"] = time();
+                $result                = $%ModelName%->where($map)->strict(false)->update($params);
+                if($result) $result = $params["id"];
+            }else {
+                //无更新条件则添加数据
+                $params["create_time"] = time();
+                $result                = $%ModelName%->strict(false)->insert($params,true);
             }
 
             return $result;
@@ -221,21 +277,26 @@ class %InitName% extends Base
         * @param $params
         * @return void
         */
-        public function edit_post_two($params)
+        public function edit_post_two($params,$map=[])
         {
             $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
             $item  = $this->get_find(["id"=>$params["id"]]);
 
 
             if (!empty($params["id"])) {
-            //编辑
-            $params["update_time"] = time();
-            $result                = $%ModelName%->strict(false)->update($params);
-            if($result) $result = $params["id"];
-            } else {
-            //添加
-            $params["create_time"] = time();
-            $result                = $%ModelName%->strict(false)->insert($params,true);
+                //如传入id,根据id编辑数据
+                $params["update_time"] = time();
+                $result                = $%ModelName%->strict(false)->update($params);
+                if($result) $result = $params["id"];
+            } elseif(!empty($map)){
+                //传入where条件,根据条件更新数据
+                $params["update_time"] = time();
+                $result                = $%ModelName%->where($map)->strict(false)->update($params);
+                if($result) $result = $params["id"];
+            }else {
+                //无更新条件则添加数据
+                $params["create_time"] = time();
+                $result                = $%ModelName%->strict(false)->insert($params,true);
             }
 
             return $result;
@@ -259,30 +320,6 @@ class %InitName% extends Base
 
         return $result;
         }
-
-
-        /**
-        * 删除数据 版本1.0不用了
-        * @param $where     where 条件
-        * @param $type   1真实删除 2软删除
-        * @param $params 扩充参数
-        * @return void
-        */
-        public function delete_post_v1($where, $type=1,$params=[])
-        {
-            $%ModelName% = %InitModel% //%table_result_name%  (ps:InitModel)
-
-            if ($type == 1) $result = $%ModelName%->where($where)->delete();//真实删除
-
-            if ($type == 2) $result = $%ModelName%->where($where)->strict(false)->update(["delete_time" => time()]);//软删除
-
-
-            return $result;
-        }
-
-
-
-
 
 
         /**

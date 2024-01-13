@@ -41,16 +41,18 @@ class %controller_name%Controller extends AuthController{
 		$%InitName% = new \init\%InitName%();//%table_result_name%   (ps:InitController)
 		$%InitModel% = new \initmodel\%InitModel%(); //%table_result_name%   (ps:InitModel)
 
+		//参数
 		$params = $this->request->param();
 		$params["user_id"] = $this->user_id;
 
+		//查询条件
 		$where=[];
 		%user_id_where%
 		if ($params["keyword"]) $where[] = ["%keyword%", "like", "%{$params['keyword']}%"];
 		if($params["status"]) $where[]=["status","=", $params["status"]];
 
-
-		$result = $%InitName%->%get_list%($where,"id desc",$params);
+		//查询数据
+		$result = $%InitName%->%get_list%($where,$params);
 		if (empty($result)) $this->error("暂无信息!");
 
 		$this->success("请求成功!", $result);
@@ -64,12 +66,15 @@ class %controller_name%Controller extends AuthController{
 		$%InitName% = new \init\%InitName%();//%table_result_name%    (ps:InitController)
 		$%InitModel% = new \initmodel\%InitModel%(); //%table_result_name%   (ps:InitModel)
 
+		//参数
 	 	$params = $this->request->param();
 		$params["user_id"] = $this->user_id;
 
+		//查询条件
 		$where   = [];
 		$where[] = ["id", "=", $params["id"]];
 
+		//查询数据
         $result = $%InitName%->get_find($where,$params);
 		if (empty($result)) $this->error("暂无数据");
 
@@ -84,12 +89,18 @@ class %controller_name%Controller extends AuthController{
 		$%InitName% = new \init\%InitName%();//%table_result_name%    (ps:InitController)
 		$%InitModel% = new \initmodel\%InitModel%(); //%table_result_name%   (ps:InitModel)
 
-
+		//参数
 		$params = $this->request->param();
 		$params["user_id"]=$this->user_id;
 
 
-		$result = $%InitName%->api_edit_post($params);
+		//更改数据条件 && 或$params中存在id本字段可以忽略
+		$map   = [];
+		$map[] = ['id', '=', $params['id']];
+
+
+		//提交更新
+		$result = $%InitName%->api_edit_post($params,$map);
 		if (empty($result)) $this->error("失败请重试");
 
 
@@ -104,9 +115,11 @@ class %controller_name%Controller extends AuthController{
 {
 		$%InitName% = new \init\%InitName%();//%table_result_name%    (ps:InitController)
 		$%InitModel% = new \initmodel\%InitModel%(); //%table_result_name%   (ps:InitModel)
+
+		//参数
 		$params      = $this->request->param();
 
-
+		//删除数据
 		$result = $%InitName%->delete_post($params["id"]);
 		if (empty($result)) $this->error("失败请重试");
 
