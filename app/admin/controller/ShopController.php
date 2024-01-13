@@ -163,7 +163,12 @@ class ShopController extends BaseController
         $ShopModel = new \initmodel\ShopModel(); //店铺管理   (ps:InitModel)
         $params    = $this->request->param();
 
-        $result = $ShopInit->admin_edit_post($params);
+
+        //更改数据条件 && 或$params中存在id本字段可以忽略
+        $map   = [];
+        $map[] = ['id', '=', $params['id']];
+
+        $result = $ShopInit->admin_edit_post($params, $map);
         if (empty($result)) $this->error("失败请重试");
 
         $this->success("保存成功", "index{$this->params_url}");

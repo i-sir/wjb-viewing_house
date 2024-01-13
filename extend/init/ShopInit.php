@@ -64,7 +64,6 @@ class ShopInit extends Base
                 if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
 
 
-
                 if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
                 if ($params["is_export"]) {
@@ -115,7 +114,6 @@ class ShopInit extends Base
                 //显示距离/km
                 if (empty($item['distance'])) $item['distance'] = '0km';
                 if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
-
 
 
                 if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
@@ -171,7 +169,6 @@ class ShopInit extends Base
             if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
 
 
-
             if ($item['tag']) $item['tag'] = $this->getParams($item['tag']);
 
 
@@ -208,9 +205,10 @@ class ShopInit extends Base
      * 后台  编辑&添加
      * @param $model  类
      * @param $params 参数
+     * @param $map    where条件
      * @return void
      */
-    public function admin_edit_post($params = [])
+    public function admin_edit_post($params = [], $map = [])
     {
         $result = false;
 
@@ -218,7 +216,7 @@ class ShopInit extends Base
         if ($params['images']) $params['images'] = $this->setParams($params['images']);
 
 
-        $result = $this->edit_post($params);//admin提交
+        $result = $this->edit_post($params, $map);//admin提交
 
         return $result;
     }
@@ -227,9 +225,10 @@ class ShopInit extends Base
     /**
      * 提交 编辑&添加
      * @param $params
+     * @param $map where条件
      * @return void
      */
-    public function edit_post($params)
+    public function edit_post($params, $map = [])
     {
         $ShopModel = new \initmodel\ShopModel(); //店铺管理  (ps:InitModel)
         $item      = $this->get_find(["id" => $params["id"]]);
@@ -247,6 +246,11 @@ class ShopInit extends Base
             //编辑
             $params["update_time"] = time();
             $result                = $ShopModel->strict(false)->update($params);
+            if ($result) $result = $params["id"];
+        } elseif ($map) {
+            //编辑
+            $params["update_time"] = time();
+            $result                = $ShopModel->where($map)->strict(false)->update($params);
             if ($result) $result = $params["id"];
         } else {
             //添加
