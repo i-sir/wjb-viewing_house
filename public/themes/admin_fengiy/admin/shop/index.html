@@ -36,7 +36,6 @@
         <div class="table-actions">
 
 
-
         </div>
 
 
@@ -47,7 +46,7 @@
                 <th style="width: 60px">类型</th>
                 <th style="width: 60px">店铺名字</th>
                 <th style="width: 60px">手机号</th>
-<!--                <th style="width: 60px">营业时间</th>-->
+                <!--                <th style="width: 60px">营业时间</th>-->
                 <th style="width: 60px">地址信息</th>
                 <th style="width: 60px">首页推荐</th>
                 <th style="width: 60px">创建时间</th>
@@ -71,9 +70,19 @@
                         </if>
                     </td>
                     <td>{$vo.phone}</td>
-<!--                    <td>{$vo.time}</td>-->
+                    <!--                    <td>{$vo.time}</td>-->
                     <td>{$vo.address}</td>
-                    <td>{$vo.is_recommend_text}</td>
+                    <td>
+                        <!--推荐-->
+                        <!--开关 class加上 layui-form  -->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="is_recommend"
+                                   name="is_recommend"
+                                   value="{$vo.id}"
+                            <if condition="$vo.is_recommend == 1">checked</if>
+                            >
+                        </div>
+                    </td>
                     <td>{$vo.create_time|date='Y-m-d H:i:s'}</td>
                     <td>
                         <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Shop/edit')">
@@ -118,3 +127,32 @@
     });
 </script>
 
+<script>
+    layui.use(['layer', 'form', 'slider'], function () {
+        var layer = layui.layer, form = layui.form;
+
+
+        form.on('switch(is_recommend)', function (data) {
+            var id = data.value;
+            var is_recommend = 2;//未选中状态值
+            if (this.checked) {
+                is_recommend = 1;//选中状态值
+            }
+            $.ajax({
+                url: "{:url('batch_post')}",
+                type: "POST",
+                data: {id: id, is_recommend: is_recommend},
+                success: function (res) {
+                    //console.log(res);
+                    if (res.code == 1) {
+                        layer.msg(res.msg, {icon: 1});
+                    } else {
+                        layer.msg(res.msg, {icon: 7});
+                    }
+                }
+            });
+        });
+
+
+    });
+</script>

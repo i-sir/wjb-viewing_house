@@ -71,6 +71,43 @@ class ShopController extends AuthController
      *
      *
      *
+     *     @OA\Parameter(
+     *         name="is_index",
+     *         in="query",
+     *         description="true 首页推荐",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="is_index",
+     *         in="query",
+     *         description="true 首页推荐",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="is_index",
+     *         in="query",
+     *         description="true 首页推荐",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *
      *    @OA\Parameter(
      *         name="openid",
      *         in="header",
@@ -100,10 +137,12 @@ class ShopController extends AuthController
         $params            = $this->request->param();
         $params["user_id"] = $this->user_id;
 
+
         $where   = [];
         $where[] = ['id', '>', 0];
         if ($params["keyword"]) $where[] = ["name|phone", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
+        if ($params["is_index"]) $where[] = ["is_recommend", "=", 1];
 
 
         $result = $ShopInit->get_list_paginate($where, "id desc", $params);
@@ -157,7 +196,6 @@ class ShopController extends AuthController
 
         $this->success("详情数据", $result);
     }
-
 
 
 }
