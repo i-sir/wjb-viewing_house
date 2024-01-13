@@ -155,7 +155,7 @@ class ShopController extends AuthController
         }
         $params['field'] = $field;
 
-        $result = $ShopInit->get_list_paginate($where, "id desc", $params);
+        $result = $ShopInit->get_list_paginate($where, "distance", $params);
         if (empty($result)) $this->error("暂无信息!");
 
         $this->success("请求成功!", $result);
@@ -200,6 +200,20 @@ class ShopController extends AuthController
 
         $where   = [];
         $where[] = ["id", "=", $params["id"]];
+
+
+        //距离字段
+        $field_lat = 'lat';// 数据库字段名 - 纬度
+        $field_lng = 'lng';// 数据库字段名 - 经度
+        $lat       = $params['lat'];
+        $lng       = $params['lng'];
+        $field     = '*';
+        if (!empty($lat) && !empty($lng)) {
+            $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance";
+        }
+        $params['field'] = $field;
+
+
 
         $result = $ShopInit->get_find($where, $params);
         if (empty($result)) $this->error("暂无数据");
