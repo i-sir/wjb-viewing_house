@@ -130,7 +130,7 @@ class PublicController extends AuthController
             if ($v['value'] == 'false') $result[$v['name']] = false;
 
 
-            if (in_array($v['name'], ['ccc'])) {
+            if (in_array($v['house_type'], ['house_status'])) {
                 //插架格式
                 $value     = $v['value'];
                 $new_value = [];

@@ -1,0 +1,308 @@
+<include file="public@header"/>
+<style>
+    .input-style {
+        font-size: 1em;
+        padding: 6px 5px;
+        border-radius: 4px;
+        border: 1px solid #c8cccf;
+        color: #6a6f77;
+        outline: 0;
+    }
+</style>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <form autocomplete="off" class="form-horizontal js-ajax-form margin-top-20 layui-form" method="post"
+          action="{:url('addSku')}">
+
+
+        <div class="control-group">
+            <div>
+                <a id="add_lv1" class="btn btn-xs btn-primary">添加规格项</a>
+            </div>
+            <foreach name="attr_list" item="vo">
+                <div class="control-group lv1">
+                    <label class="control-label">规格名称</label>
+                    <div>
+                        <input type="text" name="lv1[]" placeholder="规格名称" class="input_lv1 valid input-style"
+                               aria-invalid="false" value="{$vo.attr_name}" onchange="updateTable()">
+                        <a class="btn btn-xs btn-success add_lv2">添加规格值</a>
+                        <a class="btn btn-xs btn-warning remove_lv1">删除规格</a>
+                    </div>
+                    <div class="lv2s">
+                        <foreach name="vo.attr_value_list" item="item">
+                            <div style="margin-top: 5px;">
+                                <input type="text" name="lv2[]" placeholder="规格值名称" class="input_lv2 valid input-style"
+                                       aria-invalid="false" value="{$item.attr_value_name}" onchange="updateTable()">
+                                <a class="btn btn-xs btn-warning remove_lv2">删除</a>
+                            </div>
+                        </foreach>
+                    </div>
+                </div>
+            </foreach>
+        </div>
+
+        <br>
+        <br>
+
+        <div class="control-group" id="lv_table_con" style="display: none;">
+            <label class="control-label">规格项目表</label>
+            <input type="number" id="getprice" placeholder="批量价格" onkeyup="getprices()" class="input-style">
+            <input type="number" id="getlineprice" placeholder="批量划线价价格" onkeyup="getlineprices()" class="input-style">
+            <input type="number" id="getnumber" placeholder="批量库存" onkeyup="getnumbers()" class="input-style">
+
+
+            <div>
+                <br>
+                <br>
+                <div id="lv_table"></div>
+            </div>
+        </div>
+
+
+        <div class="save_hidden" style="margin-top: 20px">
+            <input type="hidden" value="{$goods_id}" name="goods_id">
+            <button type="submit" class="btn btn-success js-ajax-submit">{:lang("SAVE")}</button>
+        </div>
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+<script>
+    layui.use(['layer', 'form'], function () {
+        var layer = layui.layer, form = layui.form;
+        var lv1HTML = '<div class="control-group lv1">' +
+            '<label class="control-label">规格名称</label>' +
+            '<div>' +
+            '<input type="text" name="lv1[]" placeholder="规格名称" class="input_lv1 input-style" onchange="updateTable()">' +
+            '<a class="btn btn-xs btn-success add_lv2" style="margin-left: 5px">添加规格值</a>' +
+            '<a class="btn btn-xs btn-warning remove_lv1" style="margin-left: 5px">删除规格</a>' +
+            '</div>' +
+            '<div class="lv2s"></div>' +
+            '</div>';
+
+        var lv2HTML = '<div style="margin-top: 5px;">' +
+            '<input type="text" name="lv2[]" placeholder="规格值名称" class="input_lv2 input-style" onchange="updateTable()">' +
+            '<a class="btn btn-xs btn-warning remove_lv2" style="margin-left: 5px">删除</a>' +
+            '</div>';
+
+        $(document).ready(function () {
+            updateTable();
+            $('#add_lv1').on('click', function () {
+                var last = $('.control-group.lv1:last');
+                if (!last || last.length == 0) {
+                    $(this).parents('.control-group').eq(0).after(lv1HTML);
+                } else {
+                    last.after(lv1HTML);
+                }
+            });
+
+            $(document).on('click', '.remove_lv1', function () {
+                $(this).parents('.lv1').remove();
+                updateTable();
+            });
+
+            $(document).on('click', '.add_lv2', function () {
+                $(this).parents('.lv1').find('.lv2s').append(lv2HTML);
+                // updateTable();
+            });
+
+            $(document).on('click', '.remove_lv2', function () {
+                $(this).parent().remove();
+                updateTable();
+            });
+
+            $('#update_table').on('click', function () {
+                updateTable();
+            });
+        });
+
+        function getSkuPrice(field_name) {
+            var goods_id = "{$goods_id}";
+            var domain = "{$domain}";
+            $.ajax({
+                url: domain + '/api/wxapp/goods/getSkuPrice',
+                type: "POST",
+                async: false,
+                data: {goods_id: goods_id, field_name: field_name},
+                success: function (res) {
+
+                    console.log(res);
+                    if (res.code == 1) {
+
+                        return res.data;
+                    } else {
+                        layer.msg(res.msg, {icon: 7});
+                    }
+                }
+            });
+        }
+    });
+
+    function updateTable() {
+        //取数据
+        $('.save_hidden').css('display', 'block');
+        var goods_id = "{$goods_id}";
+        var domain = "{$domain}";
+        var sku_value = [];
+        $.ajax({
+            url: domain + '/api/wxapp/shop_goods/getSkuPrice',
+            type: "POST",
+            async: false,
+            data: {goods_id: goods_id},
+            success: function (res) {
+                console.log(res);
+                if (res.code == 1) {
+                    sku_value = res.data;
+                } else {
+                    layer.msg(res.msg, {icon: 7});
+                }
+            }
+        });
+
+        var lv1Arr = $('.input_lv1');
+        if (!lv1Arr || lv1Arr.length == 0) {
+            $('#lv_table_con').hide();
+            $('#lv_table').html('');
+            //$('.save_hidden').css('display','none');
+            return;
+        }
+        for (var i = 0; i < lv1Arr.length; i++) {
+            var lv2Arr = $(lv1Arr[i]).parents('.lv1').find('.input_lv2');
+            if (!lv2Arr || lv2Arr.length == 0) {
+                //layer.msg('请先删除无参数的规格项！');
+                return;
+            }
+        }
+
+        var tableHTML = '';
+        tableHTML += '<table class="table table-bordered">';
+        tableHTML += '<thead>';
+        tableHTML += '<tr>';
+        for (i = 0; i < lv1Arr.length; i++) {
+            tableHTML += '<th>' + $(lv1Arr[i]).val() + '</th>';
+        }
+        tableHTML += '<th>价格</th>';
+        tableHTML += '<th>划线价</th>';
+        tableHTML += '<th>库存</th>';
+        tableHTML += '</tr>';
+        tableHTML += '</thead>';
+        tableHTML += '<tbody>';
+
+        var numsArr = [];
+        var idxArr = [];
+        //numsArr记录每个规格又多少个参数，并用idxarr记录规格数组下标 方便后边标记name
+        for (i = 0; i < lv1Arr.length; i++) {
+            numsArr.push($(lv1Arr[i]).parents('.lv1').find('.input_lv2').length);
+            idxArr[i] = 0;
+        }
+
+        var len = 1;
+        var rowsArr = [];
+        for (i = 0; i < numsArr.length; i++) {
+            //len  记录参数总行数
+            len = len * numsArr[i];
+
+            var tmpnum = 1;
+            for (var j = numsArr.length - 1; j > i; j--) {
+                tmpnum = tmpnum * numsArr[j];
+            }
+            //当前规格每个参数所占行数
+            rowsArr.push(tmpnum);
+        }
+
+        for (i = 0; i < len; i++) {
+            tableHTML += '<tr data-row="' + (i + 1) + '">';
+
+            var name = '';
+
+            for (j = 0; j < lv1Arr.length; j++) {
+                var n = parseInt(i / rowsArr[j]);
+                if (j == 0) {
+                } else if (j == lv1Arr.length - 1) {
+                    n = idxArr[j];
+                    if (idxArr[j] + 1 >= numsArr[j]) {
+                        idxArr[j] = 0;
+                    } else {
+                        idxArr[j]++;
+                    }
+                } else {
+                    var m = parseInt(i / rowsArr[j]);
+                    n = m % numsArr[j];
+                }
+
+                var text = $(lv1Arr[j]).parents('.lv1').find('.input_lv2').eq(n).val();
+                if (j != lv1Arr.length - 1) {
+                    name += text + '_';
+                } else {
+                    name += text;
+                }
+
+                if (i % rowsArr[j] == 0) {
+                    tableHTML += '<td rowspan="' + rowsArr[j] + '" data-rc="' + (i + 1) + '_' + (j + 1) + '"><p style="width: 100px">' + text + '</p></td>';
+                }
+            }
+
+            var name_arr = name.split("_");
+            name_arr.sort();
+            var new_name = name_arr.join('_');
+
+            var this_price = 0;
+            var this_line_price = 0;
+            var this_stock = 0;
+            var this_sku_id = 0;
+
+            //在接口getSkuPrice中,指定返回数据下标
+            if (sku_value[new_name] != undefined) {
+                this_price = sku_value[new_name][0];
+                this_stock = sku_value[new_name][1];
+                this_sku_id = sku_value[new_name][2];
+                this_line_price = sku_value[new_name][3];
+            }
+
+            tableHTML += '<td class="price-aa">' +
+                '<input type="number" style="width: 100px" class="form-control" name="' + name + '[price]" value="' + this_price + '"/>' +
+                '</td>';
+            tableHTML += '<td class="lineprice-aa">' +
+                '<input type="number" style="width: 100px" class="form-control" name="' + name + '[line_price]" value="' + this_line_price + '"/>' +
+                '</td>';
+            tableHTML += '<td class="number-aa">' +
+                '<input type="number" style="width: 100px" class="form-control" name="' + name + '[stock]" value="' + this_stock + '"/>' +
+                '</td>';
+            tableHTML += '<input type="hidden" name="' + name + '[sku_id]"  value="' + this_sku_id + '"/>';
+            tableHTML += '</tr>';
+        }
+        tableHTML += '</tbody>';
+        tableHTML += '</table>';
+
+        $('#lv_table_con').show();
+        $('#lv_table').html(tableHTML);
+    }
+
+
+    function getprices() {
+        $('.price-aa input').each(function () {
+            var values = $('#getprice').val();
+            console.log($(this).val(values));
+        });
+    }
+
+
+    function getnumbers() {
+        $('.number-aa input').each(function () {
+            var values = $('#getnumber').val();
+            console.log($(this).val(values));
+        });
+    }
+
+
+    function getlineprices() {
+        $('.lineprice-aa input').each(function () {
+            var values = $('#getlineprice').val();
+            console.log($(this).val(values));
+        });
+    }
+
+
+</script>
+</body>
+</html>

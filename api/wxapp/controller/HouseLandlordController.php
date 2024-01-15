@@ -94,6 +94,7 @@ class HouseLandlordController extends AuthController
      */
     public function find_house_landlord_list()
     {
+        $this->checkAuth();
         $HouseLandlordInit  = new \init\HouseLandlordInit();//业主委托   (ps:InitController)
         $HouseLandlordModel = new \initmodel\HouseLandlordModel(); //业主委托   (ps:InitModel)
 
@@ -106,6 +107,7 @@ class HouseLandlordController extends AuthController
         $where[] = ['id', '>', 0];
         if ($params["keyword"]) $where[] = ["username|phone|address|status|type|remark", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
+        if ($params["user_id"]) $where[] = ["user_id", "=", $params["user_id"]];
 
         //查询数据
         $result = $HouseLandlordInit->get_list_paginate($where, $params);
@@ -314,8 +316,8 @@ class HouseLandlordController extends AuthController
 
 
         //更改数据条件 && 或$params中存在id本字段可以忽略
-        $map   = [];
-        $map[] = ['id', '=', $params['id']];
+        $map = [];
+        if ($params['id']) $map[] = ['id', '=', $params['id']];
 
 
         //提交更新
@@ -327,64 +329,5 @@ class HouseLandlordController extends AuthController
         if (!empty($params["id"])) $msg = "编辑成功";
         $this->success($msg);
     }
-
-
-    /**
-     * 业主委托 删除
-     * @OA\Post(
-     *     tags={"业主委托"},
-     *     path="/wxapp/house_landlord/delete_house_landlord",
-     *
-     *
-     *
-     *    @OA\Parameter(
-     *         name="openid",
-     *         in="header",
-     *         description="openid",
-     *         required=false,
-     *         @OA\Schema(
-     *             type="string",
-     *         )
-     *     ),
-     *
-     *
-     *
-     *
-     *
-     *    @OA\Parameter(
-     *         name="id",
-     *         in="query",
-     *         description="id",
-     *         required=false,
-     *         @OA\Schema(
-     *             type="string",
-     *         )
-     *     ),
-     *
-     *
-     *
-     *     @OA\Response(response="200", description="An example resource"),
-     *     @OA\Response(response="default", description="An example resource")
-     * )
-     *
-     *   test_environment: http://localhost:41113/api/wxapp/house_landlord/delete_house_landlord
-     *   official_environment: https://kf169.aulod.com/api/wxapp/house_landlord/delete_house_landlord
-     *
-     */
-    public function delete_house_landlord()
-    {
-        $HouseLandlordInit  = new \init\HouseLandlordInit();//业主委托    (ps:InitController)
-        $HouseLandlordModel = new \initmodel\HouseLandlordModel(); //业主委托   (ps:InitModel)
-
-        //参数
-        $params = $this->request->param();
-
-        //删除数据
-        $result = $HouseLandlordInit->delete_post($params["id"]);
-        if (empty($result)) $this->error("失败请重试");
-
-        $this->success("删除成功");
-    }
-
 
 }

@@ -110,7 +110,7 @@ class %controller_name%Controller extends BaseController{
 
 			//更改数据条件 && 或$params中存在id本字段可以忽略
 			$map   = [];
-			$map[] = ['id', '=', $params['id']];
+			if($params['id'])$map[] = ['id', '=', $params['id']];
 
 
 			//查询数据
@@ -131,7 +131,7 @@ class %controller_name%Controller extends BaseController{
 
 			//更改数据条件 && 或$params中存在id本字段可以忽略
 			$map   = [];
-			$map[] = ['id', '=', $params['id']];
+			if($params['id'])$map[] = ['id', '=', $params['id']];
 
 			//查询数据
 			$result = $%InitName%->edit_post_two($params,$map);

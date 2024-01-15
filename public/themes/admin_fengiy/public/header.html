@@ -120,34 +120,34 @@
 
     <!--订单通知-->
     <script>
-        var a_audio = document.getElementById("audio");
-        setInterval(function () {
-            $.ajax({
-                url: "{:url('/admin/shop_order/order_notification')}",
-                type: "post",
-                dataType: "json",
-                success: function (res) {
-                    var code = res.code;
-                    if (code == 1) {
-                        addToast();
-                        a_audio.play();
-                    }
-                }
-            });
-        }, 5000); //每隔5秒执行一次ajax请求
-
-        function addToast() {
-            $.Toast("通知", "您有一条新订单!", "success", {
-                stack: true,
-                has_icon: true,
-                has_close_btn: true,
-                fullscreen: false,
-                timeout: 10000,
-                sticky: false,
-                has_progress: true,
-                rtl: false,
-            });
-        }
+        // var a_audio = document.getElementById("audio");
+        // setInterval(function () {
+        //     $.ajax({
+        //         url: "{:url('/admin/shop_order/order_notification')}",
+        //         type: "post",
+        //         dataType: "json",
+        //         success: function (res) {
+        //             var code = res.code;
+        //             if (code == 1) {
+        //                 addToast();
+        //                 a_audio.play();
+        //             }
+        //         }
+        //     });
+        // }, 5000); //每隔5秒执行一次ajax请求
+        //
+        // function addToast() {
+        //     $.Toast("通知", "您有一条新订单!", "success", {
+        //         stack: true,
+        //         has_icon: true,
+        //         has_close_btn: true,
+        //         fullscreen: false,
+        //         timeout: 10000,
+        //         sticky: false,
+        //         has_progress: true,
+        //         rtl: false,
+        //     });
+        // }
     </script>
 
 
