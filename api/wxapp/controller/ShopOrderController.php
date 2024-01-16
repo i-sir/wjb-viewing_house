@@ -254,7 +254,7 @@ class ShopOrderController extends AuthController
         $field     = '*';
         if (!empty($lat) && !empty($lng)) {
             //组合距离sql
-            $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance ";
+            $field = "id,name,phone,address, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance ";
         }
 
         //距离多少/m 可下单
@@ -276,6 +276,10 @@ class ShopOrderController extends AuthController
         $map[]  = ['lat', 'between', [$minLat, $maxLat]];
         $result = $ShopModel->field($field)->order('distance')->where($map)->find();
         if (empty($result)) $this->error("暂无数据!");
+
+        //显示距离/km
+        if (empty($result['distance'])) $result['distance'] = '0km';
+        if ($result['distance']) $result['distance'] = round($result['distance'] / 1000, 2) . 'km';
 
 
         $this->success('可以配送!', $result);
@@ -397,7 +401,67 @@ class ShopOrderController extends AuthController
      */
     public function get_order_price()
     {
+        $params               = $this->request->param();
+        $ShopCartModel        = new \initmodel\ShopCartModel();//购物车
+        $SkuModel             = new \initmodel\sku\ShopGoodsSkuModel();//sku
+
+
+        $amount         = 0;//实际支付金额
+        $goods_amount   = 0;//商品金额
+        $coupon_amount  = 0;//优惠金额
+        $freight_amount = 0;//运费
+        $total_amount   = 0;//订单总金额,实际支付金额+优惠金额+运费
+
+
+        //详情信息
+        if ($params['cart_ids']) {
+            //购物车下单
+            $cart = $ShopCartModel->where('id', 'in', $params['cart_ids'])->select();
+            if (!count($cart)) $this->error('购物车信息错误!');
+
+
+            foreach ($cart as $key => $val) {
+                $sku_info = $SkuModel->where('id', '=', $val['sku_id'])->find();
+                //if ($sku_info['stock'] < $val['count']) $this->error('库存不足请重试!');
+
+
+                $goods_amount += round($sku_info['price'] * $val['count'], 2);//商品金额
+            }
+
+
+            //订单总金额,实际支付金额+优惠金额+运费金额
+            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
+        } else {
+            //单独购买
+            $sku_info = $SkuModel->where('id', '=', $params['sku_id'])->find();
+            //if ($sku_info['stock'] < $params['count']) $this->error('库存不足请重试!');
+
+
+            $goods_amount += round($sku_info['price'] * $params['count'], 2);//商品金额
+            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2); //订单总金额,实际支付金额+优惠金额+运费金额
+        }
+
+
+        $amount                   = round($goods_amount + $freight_amount, 2); //实际支付金额=商品金额+运费金额
+        $result['amount']         = $amount;//实际支付金额
+        $result['freight_amount'] = $freight_amount;//运费
+        $result['goods_amount']   = $goods_amount;//商品金额
+        $result['coupon_amount']  = $coupon_amount;//优惠金额
+        $result['total_amount']   = $total_amount;//订单总金额,实际支付金额+优惠金额+运费金额
+
+
+        //最低消费金额/如不满收取运费
+        $minimum_consumption = cmf_config('minimum_consumption');
+        if ($minimum_consumption > $amount) {
+            $result['amount']         = $minimum_consumption;//实际支付金额
+            $result['freight_amount'] = $minimum_consumption - $amount;//不满足最低消费金额,算入运费中
+            $result['total_amount']   = $minimum_consumption;//总金额为最低消费金额
+        }
+
+
+        $this->success('价格', $result);
     }
+
 
     /**
      * 下单
@@ -584,9 +648,10 @@ class ShopOrderController extends AuthController
                 //扣除库存
                 $StockInit->dec_stock($sku_info['id'], $val['count'], $sku_info['goods_id']);
 
+                //商品信息
                 $goods_info = $ShopGoodsModel->where('id', '=', $val['goods_id'])->find();
 
-                //商品信息
+                //订单详情
                 $order_detail[$key]['user_id']      = $this->user_id;
                 $order_detail[$key]['goods_id']     = $val['goods_id'];
                 $order_detail[$key]['goods_name']   = $goods_info['name'];
@@ -602,14 +667,14 @@ class ShopOrderController extends AuthController
                 $order_detail[$key]['image']        = cmf_get_asset_url($goods_info['image']);
 
 
-                $goods_name   .= $goods_info['goods_name'] . '/';
-                $amount       += round($sku_info['price'] * $val['count'], 2);//实际支付金额
-                $goods_amount += round($sku_info['price'] * $val['count'], 2);//商品金额
+                $goods_name .= $goods_info['goods_name'] . '/';
+                //商品金额
+                $goods_amount += round($sku_info['price'] * $val['count'], 2);
             }
 
 
-            //订单总金额,实际支付金额+优惠金额+运费金额
-            $total_amount = round($amount + $coupon_amount + $freight_amount, 2);
+            //订单总金额,商品金额+优惠金额+运费金额
+            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
 
             //插入订单详情
             $ShopOrderDetailModel->strict(false)->insertAll($order_detail);
@@ -625,11 +690,11 @@ class ShopOrderController extends AuthController
             //扣除库存
             $StockInit->dec_stock($sku_info['id'], $params['count'], $sku_info['goods_id']);
 
-
+            //商品信息
             $goods_info = $ShopGoodsModel->where('id', '=', $sku_info['goods_id'])->find();
 
 
-            //商品详情信息
+            //订单详情
             $order_detail['user_id']      = $this->user_id;
             $order_detail['goods_id']     = $goods_info['id'];
             $order_detail['goods_name']   = $goods_info['name'];
@@ -648,14 +713,16 @@ class ShopOrderController extends AuthController
             //插入订单详情
             $ShopOrderDetailModel->strict(false)->insert($order_detail);
 
-            $goods_name   = $goods_info['goods_name'];
-            $amount       += round($sku_info['price'] * $params['count'], 2);//实际支付金额
-            $goods_amount += round($sku_info['price'] * $params['count'], 2);//商品金额
-            $total_amount = round($amount + $coupon_amount + $freight_amount, 2); //订单总金额,实际支付金额+优惠金额+运费金额
+            $goods_name = $goods_info['goods_name'];
+            //商品金额
+            $goods_amount += round($sku_info['price'] * $params['count'], 2);
+            //订单总金额,商品金额+优惠金额+运费金额
+            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
         }
 
         $params['goods_name']     = $goods_name;//用于模糊查询
-        $params['amount']         = round($amount + $freight_amount, 2);//实际支付金额=实际金额+运费金额
+        $amount                   = round($goods_amount + $freight_amount, 2);//实际支付金额=商品金额+运费金额
+        $params['amount']         = $amount;//实际支付金额
         $params['freight_amount'] = $freight_amount;//运费
         $params['goods_amount']   = $goods_amount;//商品金额
         $params['coupon_amount']  = $coupon_amount;//优惠金额

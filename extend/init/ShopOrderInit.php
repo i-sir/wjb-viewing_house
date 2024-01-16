@@ -41,6 +41,7 @@ class ShopOrderInit extends Base
         $model                = new \initmodel\ShopOrderModel(); //订单管理  (ps:InitModel)
         $ShopOrderDetailModel = new \initmodel\ShopOrderDetailModel();//订单详情  (ps:InitModel)
         $MemberInit           = new \init\MemberInit();//会员管理 (ps:InitController)
+        $ShopInit             = new \init\ShopInit();//店铺管理   (ps:InitController)
 
 
         $result = $model
@@ -48,14 +49,14 @@ class ShopOrderInit extends Base
             ->order($order)
             ->field($this->listField)
             ->select()
-            ->each(function ($item, $key) use ($params, $is_admin, $MemberInit, $ShopOrderDetailModel) {
+            ->each(function ($item, $key) use ($params, $is_admin, $MemberInit, $ShopOrderDetailModel, $ShopInit) {
 
                 //处理数据
                 $item['recommend']     = $this->recommend[$item['is_recommend']];
                 $item['status_name']   = $this->status[$item['status']];
                 $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
 
-
+                $item['shop_info'] = $ShopInit->get_find(['id' => $item['shop_id']]);
                 if ($is_admin) $item["user_info"] = $MemberInit->get_find(['id' => $item['user_id']]);
                 $item["goods_list"] = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
 
@@ -82,6 +83,7 @@ class ShopOrderInit extends Base
         $model                = new \initmodel\ShopOrderModel(); //订单管理 (ps:InitModel)
         $MemberInit           = new \init\MemberInit();//会员管理 (ps:InitController)
         $ShopOrderDetailModel = new \initmodel\ShopOrderDetailModel();//订单详情 (ps:InitModel)
+        $ShopInit             = new \init\ShopInit();//店铺管理   (ps:InitController)
 
 
         $result = $model
@@ -89,7 +91,7 @@ class ShopOrderInit extends Base
             ->order($order)
             ->field($this->listField)
             ->paginate(['list_rows' => 10, 'query' => $params])
-            ->each(function ($item, $key) use ($params, $is_admin, $MemberInit, $ShopOrderDetailModel) {
+            ->each(function ($item, $key) use ($params, $is_admin, $MemberInit, $ShopOrderDetailModel, $ShopInit) {
 
 
                 //处理数据
@@ -97,7 +99,7 @@ class ShopOrderInit extends Base
                 $item['status_name']   = $this->status[$item['status']];
                 $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
 
-
+                $item['shop_info']  = $ShopInit->get_find(['id' => $item['shop_id']]);
                 $item["user_info"]  = $MemberInit->get_find(['id' => $item['user_id']]);
                 $item["goods_list"] = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
 
@@ -125,6 +127,7 @@ class ShopOrderInit extends Base
         $model                = new \initmodel\ShopOrderModel(); //订单管理 (ps:InitModel)
         $MemberInit           = new \init\MemberInit();//会员管理 (ps:InitController)
         $ShopOrderDetailModel = new \initmodel\ShopOrderDetailModel();//订单详情 (ps:InitModel)
+        $ShopInit             = new \init\ShopInit();//店铺管理   (ps:InitController)
 
 
         $item = $model->where($where)->field($this->findField)->find();
@@ -137,6 +140,7 @@ class ShopOrderInit extends Base
         $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
 
 
+        $item['shop_info']  = $ShopInit->get_find(['id' => $item['shop_id']]);
         $item["user_info"]  = $MemberInit->get_find(['id' => $item['user_id']]);
         $item["goods_list"] = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
 

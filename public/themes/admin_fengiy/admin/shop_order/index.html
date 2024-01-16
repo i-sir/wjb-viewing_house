@@ -79,19 +79,36 @@
                     <tbody>
                     <tr class="tr-header">
                         <td colspan="5">
-                            (ID:{$vo.id})
-                            <b> {$vo.create_time|date="Y-m-d H:i"}</b>
-                            <span class="order_num" style="margin: 0 10px"
-                                  onclick="copyContent('{$vo.order_num}')"><cite>订单号：</cite>{$vo.order_num}</span>
-                            <img class="layui-circle" src="{$vo.user_info.avatar}" alt="" width="20" height="20">
-                            <span style="margin-right: 10px;" ondblclick="copyContent('{$vo.user_info.openid}')">{$vo.user_info.nickname}({$vo.user_id})</span>
+                            <span>(ID:{$vo.id})</span>
+                            <span style="margin-left:1%;"><b>{$vo.create_time|date="Y-m-d H:i"}</b></span>
+                            <span class="order_num" style="margin-left: 1%;"
+                                  onclick="copyContent('{$vo.order_num}')">
+                                <cite>订单号：</cite>{$vo.order_num}
+                            </span>
+
+                            <span style="margin-left: 1%;">
+                             用户:
+                            <img class="layui-circle" src="{$vo.user_info.avatar}" width="20"
+                                 height="20">
+                            </span>
+                            <span ondblclick="copyContent('{$vo.user_info.openid}')">
+                                (ID:{$vo.user_id}) {$vo.user_info.nickname}
+                            </span>
                             <if condition="!empty($vo.remark)">
                                 <i class="layui-icon layui-icon-reply-fill cursor" style="color: #FF5722"
                                    data-toggle="tooltip"
                                    title="{$vo.remark|default=''}"></i>
                             </if>
-<!--                            <span class="layui-btn layui-btn-primary layui-border-green layui-btn-xs"-->
-<!--                                  style="margin-left: 20px;">快递发货</span>-->
+                            <!--                            <span class="layui-btn layui-btn-primary layui-border-green layui-btn-xs"-->
+                            <!--                                  style="margin-left: 20px;">快递发货</span>-->
+
+                            <span style="margin-left: 1%;">
+                                店铺:
+                                <img class="layui-circle" src="{$vo.shop_info.logo_image}" width="20"
+                                     height="20">
+                                <span style="margin-right: 10px;">(ID:{$vo.shop_id}) {$vo.shop_info.name}-{$vo.shop_info.phone}</span>
+                            </span>
+
                         </td>
                     </tr>
                     <tr class="tr-goods">
@@ -180,7 +197,7 @@
                         <td colspan="5">
                             <span>核销联系人：{$vo.username}</span>
                             <span style="margin: 0 5px;">电话：{$vo.phone}</span>
-                            <span>地址：{$vo.province}-{$vo.city}-{$vo.county} {$vo.address}</span>
+                            <span>地址：{$vo.address}</span>
                             <notempty name="$vo.admin_remark">
                                 <div class="layui-font-orange" style="margin-top: 5px;">管理备注：{$vo.admin_remark}</div>
                             </notempty>
