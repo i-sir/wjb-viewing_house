@@ -37,7 +37,7 @@ class ShopCartController extends AuthController
     /**
      * 默认接口
      * /api/wxapp/shop_cart/index
-     * https://kf152.aulod.com/api/wxapp/shop_cart/index
+     * https://kf169.aulod.com/api/wxapp/shop_cart/index
      */
     public function index()
     {

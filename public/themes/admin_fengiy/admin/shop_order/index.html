@@ -54,19 +54,21 @@
             <table class="table order-table">
                 <thead>
                 <tr class="tab-header">
-                    <th width="65%">
+                    <th width="60%">
                         <table class="th-table">
                             <tr>
                                 <th width="5%">ID</th>
-                                <th width="65%">商品信息</th>
-                                <th width="15%">单价</th>
-                                <th width="15%">数量</th>
+                                <th width="60%">商品信息</th>
+                                <th width="10%">单价</th>
+                                <th width="10%">划线价</th>
+                                <th width="10%">数量</th>
                             </tr>
                         </table>
                     </th>
-                    <th width="12%">实付款</th>
-                    <th width="8%">状态</th>
-                    <th width="15%">操作</th>
+                    <th width="10%">运费</th>
+                    <th width="10%">实付款</th>
+                    <th width="10%">状态</th>
+                    <th width="10%">操作</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -76,7 +78,7 @@
                 <foreach name="list" item="vo">
                     <tbody>
                     <tr class="tr-header">
-                        <td colspan="4">
+                        <td colspan="5">
                             (ID:{$vo.id})
                             <b> {$vo.create_time|date="Y-m-d H:i"}</b>
                             <span class="order_num" style="margin: 0 10px"
@@ -88,18 +90,19 @@
                                    data-toggle="tooltip"
                                    title="{$vo.remark|default=''}"></i>
                             </if>
-                            <span class="layui-btn layui-btn-primary layui-border-green layui-btn-xs"
-                                  style="margin-left: 20px;">快递发货</span>
+<!--                            <span class="layui-btn layui-btn-primary layui-border-green layui-btn-xs"-->
+<!--                                  style="margin-left: 20px;">快递发货</span>-->
                         </td>
                     </tr>
                     <tr class="tr-goods">
                         <td>
                             <table class="goods-item">
-                                <notempty name="$vo.order_info">
-                                    <foreach name="$vo.order_info" item="goods" key="key">
+                                <notempty name="$vo.goods_list">
+                                    <foreach name="$vo.goods_list" item="goods" key="key">
                                         <tr>
                                             <!--<td width="5%" class="text-center">{$vo.id}</td>-->
-                                            <td width="65%">
+                                            <!--id隐藏了,这里为60%-->
+                                            <td width="60%">
                                                 <div class="img">
                                                     <img class="img-rounded"
                                                          src="{:cmf_get_image_preview_url($goods.image)}" alt=""
@@ -110,17 +113,26 @@
                                                 </div>
                                                 <span class="tags">{$goods.sku_name}</span>
                                             </td>
-                                            <td width="15%" class="text-center">&yen; {$goods.price}</td>
-                                            <td width="15%" class="text-center">{$goods.count}</td>
+                                            <td width="10%" class="text-center">&yen; {$goods.goods_price}</td>
+                                            <td width="10%" class="text-center">&yen; {$goods.line_price}</td>
+                                            <td width="10%" class="text-center">{$goods.count}</td>
                                         </tr>
                                     </foreach>
                                 </notempty>
                             </table>
                         </td>
+
+                        <td class="text-center">
+                            <div class="price">&yen; {$vo.freight_amount}</div>
+                        </td>
+
                         <td class="text-center">
                             <div class="price">&yen; {$vo.amount}</div>
-                            <span class="layui-badge layui-bg-green">积分支付</span>
+                            <notempty name="$vo.pay_time">
+                                <span class="layui-badge layui-bg-green">{$vo.pay_type_name}</span>
+                            </notempty>
                         </td>
+
                         <td class="text-center">
                             <div class="status">
                                 <span class="layui-badge {$item.color}">{$vo.status_name}</span>
@@ -132,18 +144,25 @@
                                 </if>
                             </div>
                         </td>
+
                         <td class="text-center">
                             <div class="operate">
-                                <a class="layui-bg-blue-light layui-circle op-btn" lay-on="order-tips"
-                                   data-toggle="tooltip" title="{$vo.admin_remark?'修改备注':'添加备注'}" data-id="{$vo.id}"
+                                <a class="layui-bg-blue-light layui-circle op-btn"
+                                   data-toggle="tooltip"
+                                   lay-on="order-tips"
+                                   data-id="{$vo.id}"
+                                   title="{$vo.admin_remark?'修改备注':'添加备注'}"
                                    data-notes="{$vo.admin_remark}">
                                     <i class="layui-icon layui-icon-edit"></i>
                                 </a>
 
+
                                 <if condition="$vo.status==2">
                                     <a class="layui-bg-gray-light layui-circle op-btn"
-                                       href="javascript:parent.openIframeLayer('{:url('send',['id'=>$vo.id])}','发货',{area: ['80%', '80%']});"
-                                       data-toggle="tooltip" title="发货">
+                                       data-toggle="tooltip"
+                                       lay-on="send-confirm"
+                                       data-id="{$vo.id}"
+                                       title="确认配送？">
                                         <i class="layui-icon layui-icon-release"></i>
                                     </a>
                                 </if>
@@ -155,9 +174,10 @@
                                 </a>
                             </div>
                         </td>
+
                     </tr>
                     <tr class="tr-footer">
-                        <td colspan="4">
+                        <td colspan="5">
                             <span>核销联系人：{$vo.username}</span>
                             <span style="margin: 0 5px;">电话：{$vo.phone}</span>
                             <span>地址：{$vo.province}-{$vo.city}-{$vo.county} {$vo.address}</span>
@@ -208,6 +228,7 @@
 
         //操作订单
         util.on('lay-on', {
+
             //管理员添加备注信息
             'order-tips': function () {
                 var orderId = $(this).attr("data-id"); //当前订单ID
@@ -236,6 +257,7 @@
                     })
                 });
             },
+
 
             //处理退款
             'order-refund': function () {
@@ -301,7 +323,33 @@
                 }, function () {
                     layer.msg('核销成功', {icon: 1});
                 });
-            }
+            },
+
+
+            //自动发货按钮
+            'send-confirm': function () {
+                var orderId = $(this).attr("data-id"); //当前订单ID
+                console.log(orderId)
+                layer.confirm('确认配送？', {icon: 3}, function () {
+                    $.ajax({
+                        type: "POST",
+                        url: "send_post",
+                        data: {id: orderId, status: 4},
+                        success: function (res) {
+                            if (res.code == 1) {
+                                layer.msg('操作成功!', {icon: 1, time: 1000}, function () {
+                                    location.reload();
+                                });
+                            } else {
+                                layer.msg(res.msg, {icon: 7});
+                            }
+                        },
+                    })
+                }, function () {
+                    layer.msg('已取消!', {icon: 2});
+                });
+            },
+
         })
     })
 

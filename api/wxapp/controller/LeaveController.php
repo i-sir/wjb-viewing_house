@@ -64,7 +64,7 @@ class LeaveController extends AuthController
      * )
      *
      * https://kf169.aulod.com/api/wxapp/leave/add_leave
-     * http://viewing.site:41113/api/wxapp/leave/add_leave
+     * http://localhost:41113/api/wxapp/leave/add_leave
      *
      */
     public function add_leave()

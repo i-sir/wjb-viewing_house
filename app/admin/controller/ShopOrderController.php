@@ -255,10 +255,10 @@ class ShopOrderController extends BaseController
         if (empty($info)) $this->error('订单信息错误');
 
         //快递信息
-        $express_info = Db::name('express')->find($params['exp_id']);
+        //$express_info = Db::name('express')->find($params['exp_id']);
 
         //更改订单信息
-        $params['exp_name']  = $express_info['name'];//快递名称
+//        $params['exp_name']  = $express_info['name'];//快递名称
         $params['status']    = 4;
         $params['send_time'] = time();
         $ShopOrderInit->edit_post($params);

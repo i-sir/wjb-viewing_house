@@ -13,7 +13,7 @@ namespace api\wxapp\controller;
  *     "create_time"             =>"2023-12-24 10:59:38",
  *     "version"                 =>"1.0",
  *     "use"                     => new \api\wxapp\controller\MemberRechargeController();
- *     "test_environment"        =>"http://viewing.site:41113/api/wxapp/member_recharge/index",
+ *     "test_environment"        =>"http://localhost:41113/api/wxapp/member_recharge/index",
  *     "official_environment"    =>"https://kf169.aulod.com/api/wxapp/member_recharge/index",
  * )
  */
@@ -88,7 +88,7 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/find_recharge_list
+     *   test_environment: http://localhost:41113/api/wxapp/member_recharge/find_recharge_list
      *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/find_recharge_list
      *
      */
@@ -155,7 +155,7 @@ class MemberRechargeController extends AuthController
      * )
      *
      *
-     *   test_environment: http://viewing.site:41113/api/wxapp/member_recharge/add_order
+     *   test_environment: http://localhost:41113/api/wxapp/member_recharge/add_order
      *   official_environment: https://kf169.aulod.com/api/wxapp/member_recharge/add_order
      *
      */

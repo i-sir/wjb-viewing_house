@@ -71,7 +71,7 @@ class OrderPayController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     * http://viewing.site:41113/api/wxapp/order_pay/wx_pay_mini
+     * http://localhost:41113/api/wxapp/order_pay/wx_pay_mini
      *
      */
     public function wx_pay_mini()
@@ -86,6 +86,7 @@ class OrderPayController extends AuthController
         $OrderPayModel            = new \initmodel\OrderPayModel();//支付表
         $MemberRechargeOrderModel = new \initmodel\MemberRechargeOrderModel(); //充值记录  (ps:InitModel)
         $MemberModel              = new \initmodel\MemberModel(); //会员管理  (ps:InitModel)
+        $ShopOrderModel           = new \initmodel\ShopOrderModel();//订单管理
 
 
         //查询订单信息
@@ -120,7 +121,8 @@ class OrderPayController extends AuthController
 
 
             //扣除余额
-            $MemberModel->dec_balance($this->user_id, $amount, '支付订单', $order['id'], $order['order_num'], 1);
+            $remark = "操作人[{$this->user_id}-{$this->user_info['nickname']}];操作说明[支付订单:{$order['order_num']}];操作类型[余额支付订单];";//管理备注
+            $MemberModel->dec_balance($this->user_id, $amount, '支付订单', $remark, $order['id'], $order['order_num'], 1);
 
 
             //更改订单状态

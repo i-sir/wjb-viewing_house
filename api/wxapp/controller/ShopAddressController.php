@@ -13,8 +13,8 @@ namespace api\wxapp\controller;
  *     "create_time"             =>"2023-12-16 11:34:00",
  *     "version"                 =>"1.0",
  *     "use"                     => new \api\wxapp\controller\ShopAddressController();
- *     "test_environment"        =>"http://shopbuy.site/api/wxapp/shop_address/index",
- *     "official_environment"    =>"https://kf152.aulod.com/api/wxapp/shop_address/index",
+ *     "test_environment"        =>"http://localhost:41113/api/wxapp/shop_address/index",
+ *     "official_environment"    =>"https://kf169.aulod.com/api/wxapp/shop_address/index",
  * )
  */
 
@@ -42,7 +42,7 @@ class ShopAddressController extends AuthController
     /**
      * 默认接口
      * /api/wxapp/shop_address/index
-     * https://kf152.aulod.com/api/wxapp/shop_address/index
+     * https://kf169.aulod.com/api/wxapp/shop_address/index
      */
     public function index()
     {
@@ -76,8 +76,8 @@ class ShopAddressController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/shop_address/find_address_list
-     *   official_environment: https://kf152.aulod.com/api/wxapp/shop_address/find_address_list
+     *   test_environment: http://localhost:41113/api/wxapp/shop_address/find_address_list
+     *   official_environment: https://kf169.aulod.com/api/wxapp/shop_address/find_address_list
      *
      */
     public function find_address_list()
@@ -136,8 +136,8 @@ class ShopAddressController extends AuthController
      * )
      *
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/shop_address/find_address
-     *   official_environment: https://kf152.aulod.com/api/wxapp/shop_address/find_address
+     *   test_environment: http://localhost:41113/api/wxapp/shop_address/find_address
+     *   official_environment: https://kf169.aulod.com/api/wxapp/shop_address/find_address
      *
      */
     public function find_address()
@@ -336,8 +336,8 @@ class ShopAddressController extends AuthController
      *     @OA\Response(response="default", description="An example resource")
      * )
      *
-     *   test_environment: http://shopbuy.site/api/wxapp/shop_address/edit_address
-     *   official_environment: https://kf152.aulod.com/api/wxapp/shop_address/edit_address
+     *   test_environment: http://localhost:41113/api/wxapp/shop_address/edit_address
+     *   official_environment: https://kf169.aulod.com/api/wxapp/shop_address/edit_address
      *
      */
     public function edit_address()

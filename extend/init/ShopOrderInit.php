@@ -21,9 +21,9 @@ use think\facade\Db;
 
 class ShopOrderInit extends Base
 {
-
-    public $status    = [1 => '待支付', 2 => '待核销', 3 => '已完成'];
+    public $status    = [1 => '待付款', 2 => '待配送', 4 => '配送中', 8 => '已完成', 10 => '已取消'];
     public $recommend = [0 => '未推荐', 1 => '已推荐'];
+    public $pay_type  = [1 => '微信支付', 2 => '余额支付', 3 => '积分支付', 4 => '支付宝支付'];
     public $findField = '*';
     public $listField = '*';
 
@@ -51,8 +51,9 @@ class ShopOrderInit extends Base
             ->each(function ($item, $key) use ($params, $is_admin, $MemberInit, $ShopOrderDetailModel) {
 
                 //处理数据
-                $item['recommend']   = $this->recommend[$item['is_recommend']];
-                $item['status_name'] = $this->status[$item['status']];
+                $item['recommend']     = $this->recommend[$item['is_recommend']];
+                $item['status_name']   = $this->status[$item['status']];
+                $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
 
 
                 if ($is_admin) $item["user_info"] = $MemberInit->get_find(['id' => $item['user_id']]);
@@ -92,12 +93,13 @@ class ShopOrderInit extends Base
 
 
                 //处理数据
-                $item['recommend']   = $this->recommend[$item['is_recommend']];
-                $item['status_name'] = $this->status[$item['status']];
-                $item["goods_list"]  = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
+                $item['recommend']     = $this->recommend[$item['is_recommend']];
+                $item['status_name']   = $this->status[$item['status']];
+                $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
 
 
-                $item["user_info"] = $MemberInit->get_find(['id' => $item['user_id']]);
+                $item["user_info"]  = $MemberInit->get_find(['id' => $item['user_id']]);
+                $item["goods_list"] = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
 
 
                 return $item;
@@ -131,7 +133,9 @@ class ShopOrderInit extends Base
 
 
         //公共处理数据
-        $item['status_name'] = $this->status[$item['status']];
+        $item['status_name']   = $this->status[$item['status']];
+        $item['pay_type_name'] = $this->pay_type[$item['pay_type']];
+
 
         $item["user_info"]  = $MemberInit->get_find(['id' => $item['user_id']]);
         $item["goods_list"] = $ShopOrderDetailModel->where('order_num', '=', $item['order_num'])->select();
