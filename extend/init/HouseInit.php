@@ -56,8 +56,12 @@ class HouseInit extends Base
 
 
                 if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
-
                 if ($item['image']) $item['image'] = cmf_get_asset_url($item['image']);
+
+
+                //显示距离/km
+                if (empty($item['distance'])) $item['distance'] = '0km';
+                if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
 
 
                 if ($params["is_export"]) {
@@ -100,8 +104,12 @@ class HouseInit extends Base
 
 
                 if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
-
                 if ($item['image']) $item['image'] = cmf_get_asset_url($item['image']);
+
+
+                //显示距离/km
+                if (empty($item['distance'])) $item['distance'] = '0km';
+                if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
 
 
                 return $item;
@@ -142,7 +150,6 @@ class HouseInit extends Base
 
 
                 if ($item['images']) $item['images'] = $this->getImagesUrl($item['images']);
-
                 if ($item['image']) $item['image'] = cmf_get_asset_url($item['image']);
 
 
@@ -150,6 +157,12 @@ class HouseInit extends Base
                     //导出数据处理
                     $item["create_time"] = date("Y-m-d H:i:s", $item["create_time"]);
                 }
+
+
+                //显示距离/km
+                if (empty($item['distance'])) $item['distance'] = '0km';
+                if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
+
 
                 return $item;
             });
@@ -188,6 +201,11 @@ class HouseInit extends Base
 
         //处理数据
         $item['is_show_text'] = $this->is_show[$item['is_show']];//展示
+
+
+        //显示距离/km
+        if (empty($item['distance'])) $item['distance'] = '0km';
+        if ($item['distance']) $item['distance'] = round($item['distance'] / 1000, 2) . 'km';
 
 
         if (!$is_admin) {
@@ -279,7 +297,7 @@ class HouseInit extends Base
             if ($result) $result = $params["id"];
         } else {
             //无更新条件则添加数据
-            $params['code']        = $this->get_only_num('house', 'code',12,2);
+            $params['code']        = $this->get_only_num('house', 'code', 12, 2);
             $params["create_time"] = time();
             $result                = $HouseModel->strict(false)->insert($params, true);
         }

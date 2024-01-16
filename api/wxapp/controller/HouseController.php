@@ -82,6 +82,28 @@ class HouseController extends AuthController
      *
      *
      *
+     *  @OA\Parameter(
+     *         name="lat",
+     *         in="query",
+     *         description="纬度",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="lng",
+     *         in="query",
+     *         description="经度",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
      *
      *
      *     @OA\Parameter(
@@ -135,6 +157,19 @@ class HouseController extends AuthController
         if ($params["type"]) $where[] = ["type", "=", $params["type"]];
         if ($params["is_index"]) $where[] = ["is_show", "=", 1];
 
+        //距离字段
+        $field_lat = 'lat';// 数据库字段名 - 纬度
+        $field_lng = 'lng';// 数据库字段名 - 经度
+        $lat       = $params['lat'];
+        $lng       = $params['lng'];
+        $field     = '*';
+        if (!empty($lat) && !empty($lng)) {
+            $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance";
+        }
+        $params['field'] = $field;
+        $params['order'] = 'distance';
+
+
         //查询数据
         $result = $HouseInit->get_list_paginate($where, $params);
         if (empty($result)) $this->error("暂无信息!");
@@ -155,6 +190,29 @@ class HouseController extends AuthController
      *         name="id",
      *         in="query",
      *         description="id",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *  @OA\Parameter(
+     *         name="lat",
+     *         in="query",
+     *         description="纬度",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="lng",
+     *         in="query",
+     *         description="经度",
      *         required=false,
      *         @OA\Schema(
      *             type="string",
@@ -183,6 +241,21 @@ class HouseController extends AuthController
         //查询条件
         $where   = [];
         $where[] = ["id", "=", $params["id"]];
+
+
+
+        //距离字段
+        $field_lat = 'lat';// 数据库字段名 - 纬度
+        $field_lng = 'lng';// 数据库字段名 - 经度
+        $lat       = $params['lat'];
+        $lng       = $params['lng'];
+        $field     = '*';
+        if (!empty($lat) && !empty($lng)) {
+            $field = "*, (6378.138 * 2 * asin(sqrt(pow(sin(({$field_lat} * pi() / 180 - {$lat} * pi() / 180) / 2),2) + cos({$field_lat} * pi() / 180) * cos({$lat} * pi() / 180) * pow(sin(({$field_lng} * pi() / 180 - {$lng} * pi() / 180) / 2),2))) * 1000) as distance";
+        }
+        $params['field'] = $field;
+
+
 
         //查询数据
         $result = $HouseInit->get_find($where, $params);
