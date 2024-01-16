@@ -204,4 +204,69 @@ class HouseMakeController extends AuthController
     }
 
 
+    /**
+     * 房源预约 详情
+     * @OA\Post(
+     *     tags={"房源预约"},
+     *     path="/wxapp/house_make/find_house_make",
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="query",
+     *         description="id",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *
+     *    @OA\Parameter(
+     *         name="openid",
+     *         in="header",
+     *         description="openid",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *     @OA\Response(response="200", description="An example resource"),
+     *     @OA\Response(response="default", description="An example resource")
+     * )
+     *
+     *
+     *   test_environment: http://localhost:41113/api/wxapp/house_make/find_house_make
+     *   official_environment: https://kf169.aulod.com/api/wxapp/house_make/find_house_make
+     *
+     */
+    public function find_house_make()
+    {
+        $this->checkAuth();
+
+        $HouseMakeInit  = new \init\HouseMakeInit();//房源预约   (ps:InitController)
+        $HouseMakeModel = new \initmodel\HouseMakeModel(); //房源预约   (ps:InitModel)
+
+        //参数
+        $params = $this->request->param();
+
+        //查询条件
+        $where   = [];
+        $where[] = ['id', '=', $params['id']];
+
+
+        //查询数据
+        $result = $HouseMakeInit->get_find($where);
+        if (empty($result)) $this->error("暂无信息!");
+
+        $this->success("请求成功!", $result);
+    }
+
+
 }
