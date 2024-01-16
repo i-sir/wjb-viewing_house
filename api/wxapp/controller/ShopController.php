@@ -82,6 +82,17 @@ class ShopController extends AuthController
      *     ),
      *
      *
+     *     @OA\Parameter(
+     *         name="type",
+     *         in="query",
+     *         description="1美食  2平台",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
      *
      *
      *     @OA\Parameter(
@@ -142,6 +153,7 @@ class ShopController extends AuthController
         if ($params["keyword"]) $where[] = ["name|phone", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
         if ($params["is_index"]) $where[] = ["is_recommend", "=", 1];
+        if ($params["type"]) $where[] = ["type", "=", $params['type']];
 
 
         //距离字段

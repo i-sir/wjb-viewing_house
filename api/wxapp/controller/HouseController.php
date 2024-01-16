@@ -70,6 +70,18 @@ class HouseController extends AuthController
      *
      *
      *
+     *     @OA\Parameter(
+     *         name="type",
+     *         in="query",
+     *         description="房源类型",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
      *
      *
      *     @OA\Parameter(
@@ -120,6 +132,7 @@ class HouseController extends AuthController
         $where[] = ['id', '>', 0];
         if ($params["keyword"]) $where[] = ["title|type", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
+        if ($params["type"]) $where[] = ["type", "=", $params["type"]];
         if ($params["is_index"]) $where[] = ["is_show", "=", 1];
 
         //查询数据
@@ -177,8 +190,6 @@ class HouseController extends AuthController
 
         $this->success("详情数据", $result);
     }
-
-
 
 
 }
