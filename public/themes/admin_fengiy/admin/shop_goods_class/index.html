@@ -83,6 +83,12 @@
                     <td>{$vo.create_time|date='Y-m-d H:i:s'}</td>
 
                     <td>
+
+                        <a class="btn btn-xs btn-primary"
+                           href="javascript:parent.openIframeLayer('{:url('shop_goods_class_second/index',['parent_id'=>$vo.id])}','子级管理-{$vo.name}',{ area: ['65%', '85%'],move:'.layui-layer-title'});"
+                        >子级管理</a>
+
+
                         <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/ShopGoodsClass/edit')">
                             <a class="btn btn-xs btn-success"
                                href="{:url('edit',['id'=>$vo.id,'params'=>$params])}">编辑</a>

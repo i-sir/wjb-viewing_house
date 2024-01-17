@@ -401,9 +401,9 @@ class ShopOrderController extends AuthController
      */
     public function get_order_price()
     {
-        $params               = $this->request->param();
-        $ShopCartModel        = new \initmodel\ShopCartModel();//购物车
-        $SkuModel             = new \initmodel\sku\ShopGoodsSkuModel();//sku
+        $params        = $this->request->param();
+        $ShopCartModel = new \initmodel\ShopCartModel();//购物车
+        $SkuModel      = new \initmodel\sku\ShopGoodsSkuModel();//sku
 
 
         $amount         = 0;//实际支付金额
@@ -453,8 +453,8 @@ class ShopOrderController extends AuthController
         //最低消费金额/如不满收取运费
         $minimum_consumption = cmf_config('minimum_consumption');
         if ($minimum_consumption > $amount) {
-            $result['amount']         = $minimum_consumption;//实际支付金额
-            $result['freight_amount'] = $minimum_consumption - $amount;//不满足最低消费金额,算入运费中
+            $result['amount']         = $amount + $minimum_consumption;//实际支付金额
+            $result['freight_amount'] = $minimum_consumption;//不满足最低消费金额,算入运费中
             $result['total_amount']   = $minimum_consumption;//总金额为最低消费金额
         }
 
@@ -614,6 +614,7 @@ class ShopOrderController extends AuthController
         $params['phone']    = $address_info['phone'];
         $params['lnglat']   = $address_info['lnglat'];
         $params['address']  = $address_info['address'];
+        $params['house']    = $address_info['house'];
 
 
         //订单信息
@@ -631,7 +632,7 @@ class ShopOrderController extends AuthController
         $amount         = 0;//实际支付金额
         $goods_amount   = 0;//商品金额
         $coupon_amount  = 0;//优惠金额
-        $freight_amount = 0;//运费
+        $freight_amount = $params['freight_amount'];//运费
         $total_amount   = 0;//订单总金额,实际支付金额+优惠金额+运费
 
         //详情信息

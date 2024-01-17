@@ -63,10 +63,12 @@ class ShopGoodsInit extends Base
 
 
                 //分类名称
-                if ($item['class_id']) {
-                    $class_info         = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
-                    $item['class_name'] = $class_info['name'];
-                }
+                $second_class_info = $ShopGoodsClassModel->where('id', '=', $item['second_class_id'])->find();
+                $class_info        = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
+                if ($second_class_info) $item['class_name'] = $second_class_info['name'];
+                if ($class_info) $item['class_name'] = $class_info['name'];
+                if ($second_class_info && $class_info) $item['class_name'] = $class_info['name'] . ' - ' . $second_class_info['name'];
+
 
                 if ($params["is_export"]) {
                     //导出数据处理
@@ -115,10 +117,12 @@ class ShopGoodsInit extends Base
 
 
                 //分类名称
-                if ($item['class_id']) {
-                    $class_info         = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
-                    $item['class_name'] = $class_info['name'];
-                }
+                $second_class_info = $ShopGoodsClassModel->where('id', '=', $item['second_class_id'])->find();
+                $class_info        = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
+                if ($second_class_info) $item['class_name'] = $second_class_info['name'];
+                if ($class_info) $item['class_name'] = $class_info['name'];
+                if ($second_class_info && $class_info) $item['class_name'] = $class_info['name'] . ' - ' . $second_class_info['name'];
+
 
                 return $item;
             });
@@ -163,10 +167,12 @@ class ShopGoodsInit extends Base
                 if ($item['image']) $item['image'] = cmf_get_asset_url($item['image']);
 
                 //分类名称
-                if ($item['class_id']) {
-                    $class_info         = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
-                    $item['class_name'] = $class_info['name'];
-                }
+                $second_class_info = $ShopGoodsClassModel->where('id', '=', $item['second_class_id'])->find();
+                $class_info        = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
+                if ($second_class_info) $item['class_name'] = $second_class_info['name'];
+                if ($class_info) $item['class_name'] = $class_info['name'];
+                if ($second_class_info && $class_info) $item['class_name'] = $class_info['name'] . ' - ' . $second_class_info['name'];
+
 
                 if ($params["is_export"]) {
                     //导出数据处理
@@ -214,10 +220,12 @@ class ShopGoodsInit extends Base
         $item['is_top_text'] = $this->is_top[$item['is_top']];//是否置顶
 
         //分类名称
-        if ($item['class_id']) {
-            $class_info         = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
-            $item['class_name'] = $class_info['name'];
-        }
+        $second_class_info = $ShopGoodsClassModel->where('id', '=', $item['second_class_id'])->find();
+        $class_info        = $ShopGoodsClassModel->where('id', '=', $item['class_id'])->find();
+        if ($second_class_info) $item['class_name'] = $second_class_info['name'];
+        if ($class_info) $item['class_name'] = $class_info['name'];
+        if ($second_class_info && $class_info) $item['class_name'] = $class_info['name'] . ' - ' . $second_class_info['name'];
+
 
         //分类名称
         if ($item['class_id']) {
@@ -292,6 +300,9 @@ class ShopGoodsInit extends Base
     {
         $ShopGoodsModel = new \initmodel\ShopGoodsModel(); //商品管理  (ps:InitModel)
         $item           = $this->get_find(["id" => $params["id"]]);
+
+        if ($params['class_id']) $params['search_class_id'] = $params['class_id'];
+        if ($params['second_class_id']) $params['search_class_id'] = $params['second_class_id'];
 
 
         if (!empty($params["id"])) {

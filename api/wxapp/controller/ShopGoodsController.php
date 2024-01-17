@@ -55,31 +55,15 @@ class ShopGoodsController extends AuthController
      *     tags={"商品管理"},
      *     path="/wxapp/shop_goods/find_class_list",
      *
-     *
-     *
      *     @OA\Parameter(
-     *         name="keyword",
+     *         name="parent_id",
      *         in="query",
-     *         description="(选填)关键字搜索",
+     *         description="上级id",
      *         required=false,
      *         @OA\Schema(
      *             type="string",
      *         )
      *     ),
-     *
-     *
-     *
-     *
-     *    @OA\Parameter(
-     *         name="openid",
-     *         in="header",
-     *         description="openid",
-     *         required=false,
-     *         @OA\Schema(
-     *             type="string",
-     *         )
-     *     ),
-     *
      *
      *
      *     @OA\Response(response="200", description="An example resource"),
@@ -93,21 +77,16 @@ class ShopGoodsController extends AuthController
      */
     public function find_class_list()
     {
-        $ShopGoodsClassInit  = new \init\ShopGoodsClassInit();//商品分类   (ps:InitController)
-        $ShopGoodsClassModel = new \initmodel\ShopGoodsClassModel(); //商品分类   (ps:InitModel)
+        $ShopGoodsClassInit = new \init\ShopGoodsClassInit();//分类管理   (ps:InitController)
 
-        //参数
-        $params            = $this->request->param();
-        $params["user_id"] = $this->user_id;
-
-        //查询条件
+        $params  = $this->request->param();
         $where   = [];
         $where[] = ['id', '>', 0];
-        if ($params["keyword"]) $where[] = ["name", "like", "%{$params['keyword']}%"];
-        if ($params["status"]) $where[] = ["status", "=", $params["status"]];
+        if ($params["parent_id"]) $where[] = ["parent_id", "=", $params["parent_id"]];
+        if (empty($params["parent_id"])) $where[] = ["parent_id", "=", 0];
 
-        //查询数据
-        $result = $ShopGoodsClassInit->get_list($where, $params);
+
+        $result = $ShopGoodsClassInit->get_list($where, "list_order,id desc", $params);
         if (empty($result)) $this->error("暂无信息!");
 
         $this->success("请求成功!", $result);
@@ -125,6 +104,19 @@ class ShopGoodsController extends AuthController
      *         name="keyword",
      *         in="query",
      *         description="(选填)关键字搜索",
+     *         required=false,
+     *         @OA\Schema(
+     *             type="string",
+     *         )
+     *     ),
+     *
+     *
+     *
+     *
+     *     @OA\Parameter(
+     *         name="class_id",
+     *         in="query",
+     *         description="class_id",
      *         required=false,
      *         @OA\Schema(
      *             type="string",
@@ -169,6 +161,7 @@ class ShopGoodsController extends AuthController
         $where[] = ['id', '>', 0];
         if ($params["keyword"]) $where[] = ["goods_name|description", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
+        if ($params["class_id"]) $where[] = ["search_class_id", "=", $params["class_id"]];
 
         //查询数据
         $result = $ShopGoodsInit->get_list_paginate($where, $params);

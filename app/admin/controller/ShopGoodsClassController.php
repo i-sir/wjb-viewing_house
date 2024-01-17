@@ -77,7 +77,7 @@ class ShopGoodsClassController extends BaseController
         if ($params["name"]) $where[] = ["name", "like", "%{$params['name']}%"];
         if ($params["test"]) $where[] = ["test", "=", $params["test"]];
         //if($params["status"]) $where[]=["status","=", $params["status"]];
-        //$where[]=["type","=", 1];
+        $where[]=["parent_id","=", 0];
 
         //导出数据
         if ($params["is_export"]) $this->export_excel($where, $params);

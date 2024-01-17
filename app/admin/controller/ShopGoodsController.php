@@ -51,7 +51,32 @@ class ShopGoodsController extends BaseController
 
 
         $ShopGoodsClassInit = new \init\ShopGoodsClassInit();//商品分类    (ps:InitController)
-        $this->assign('class_list', $ShopGoodsClassInit->get_list());
+        $this->assign('class_list', $ShopGoodsClassInit->get_list(['parent_id' => 0], 'list_order,id desc'));
+    }
+
+
+    public function get_class_list()
+    {
+        $ShopGoodsClassModel = new \initmodel\ShopGoodsClassModel(); //分类管理   (ps:InitModel)
+        $ShopGoodsModel      = new \initmodel\ShopGoodsModel(); //商品管理   (ps:InitModel)
+
+        $params    = $this->request->param();
+        $parent_id = $ShopGoodsClassModel->where('parent_id', '=', 0)->order('list_order,id desc')->value('id');//默认值
+        if ($params['class_id']) $parent_id = $params['class_id'];
+        $where   = [];
+        $where[] = ['parent_id', '=', $parent_id];
+        //查询信息
+        $params = $ShopGoodsModel->where('id', '=', $params['id'])->find();
+        $result = $ShopGoodsClassModel
+            ->where($where)
+            ->select()
+            ->each(function ($item, $key) use ($params) {
+                //如果详情中,分类存在,回显
+                if ($params['second_class_id'] == $item['id']) $item['selected'] = 'selected';
+                return $item;
+            });
+        if (empty(count($result))) $this->error('暂无数据!');
+        $this->success("list", '', $result);
     }
 
 
