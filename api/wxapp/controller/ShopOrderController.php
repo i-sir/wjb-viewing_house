@@ -632,7 +632,7 @@ class ShopOrderController extends AuthController
         $amount         = 0;//实际支付金额
         $goods_amount   = 0;//商品金额
         $coupon_amount  = 0;//优惠金额
-        $freight_amount = $params['freight_amount'];//运费
+        $freight_amount = 0;//运费
         $total_amount   = 0;//订单总金额,实际支付金额+优惠金额+运费
 
         //详情信息
@@ -728,6 +728,15 @@ class ShopOrderController extends AuthController
         $params['goods_amount']   = $goods_amount;//商品金额
         $params['coupon_amount']  = $coupon_amount;//优惠金额
         $params['total_amount']   = $total_amount;//订单总金额,实际支付金额+优惠金额+运费金额
+
+
+        //最低消费金额/如不满收取运费
+        $minimum_consumption = cmf_config('minimum_consumption');
+        if ($minimum_consumption > $amount) {
+            $params['amount']         = $amount + $minimum_consumption;//实际支付金额
+            $params['freight_amount'] = $minimum_consumption;//不满足最低消费金额,算入运费中
+            $params['total_amount']   = $minimum_consumption;//总金额为最低消费金额
+        }
 
 
         //插入订单
