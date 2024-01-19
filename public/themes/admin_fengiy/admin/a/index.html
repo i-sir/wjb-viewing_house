@@ -397,6 +397,47 @@
                             });
                         </script>
                     </td>
+
+                    <td>
+                        <!--展示-->
+                        <!--开关 class加上 layui-form  -->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="is_show"
+                                   name="is_show"
+                                   value="{$vo.id}"
+                            <if condition="$vo.is_show == 1">checked</if>
+                            >
+                        </div>
+                        <script>
+                            layui.use(['layer', 'form', 'slider'], function () {
+                                var layer = layui.layer, form = layui.form;
+
+
+                                form.on('switch(is_show)', function (data) {
+                                    var id = data.value;
+                                    var is_show = 2;//未选中状态值
+                                    if (this.checked) {
+                                        is_show = 1;//选中状态值
+                                    }
+                                    $.ajax({
+                                        url: "{:url('batch_post')}",
+                                        type: "POST",
+                                        data: {id: id, is_show: is_show},
+                                        success: function (res) {
+                                            //console.log(res);
+                                            if (res.code == 1) {
+                                                layer.msg(res.msg, {icon: 1});
+                                            } else {
+                                                layer.msg(res.msg, {icon: 7});
+                                            }
+                                        }
+                                    });
+                                });
+
+
+                            });
+                        </script>
+                    </td>
                     <td>{$vo.createtime|date='Y-m-d H:i:s'}</td>
                     <td>
 

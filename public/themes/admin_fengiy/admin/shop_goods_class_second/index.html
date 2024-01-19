@@ -45,6 +45,7 @@
                 <th style="width: 60px">ID</th>
                 <th style="width: 60px">名称</th>
                 <!--                <th style="width: 60px">图标</th>-->
+                <th style="width: 60px">显示</th>
                 <th style="width: 60px">创建时间</th>
 
                 <th style="width: 80px">操作</th>
@@ -55,14 +56,17 @@
                 <tr>
                     <td>{$vo.id}</td>
                     <td>{$vo.name}</td>
-                    <!--                    <td>-->
-                    <!--                        <if condition="!empty($vo.image)">-->
-                    <!--                            <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.image)}');">-->
-                    <!--                                <img src="{:cmf_get_image_preview_url($vo.image)}"-->
-                    <!--                                     style="width:40px;height:40px; ">-->
-                    <!--                            </a>-->
-                    <!--                        </if>-->
-                    <!--                    </td>-->
+                    <td>
+                        <!--展示-->
+                        <!--开关 class加上 layui-form  -->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="is_show"
+                                   name="is_show"
+                                   value="{$vo.id}"
+                            <if condition="$vo.is_show == 1">checked</if>
+                            >
+                        </div>
+                    </td>
                     <td>{$vo.create_time|date='Y-m-d H:i:s'}</td>
 
                     <td>
@@ -110,3 +114,32 @@
     });
 </script>
 
+<script>
+    layui.use(['layer', 'form', 'slider'], function () {
+        var layer = layui.layer, form = layui.form;
+
+
+        form.on('switch(is_show)', function (data) {
+            var id = data.value;
+            var is_show = 2;//未选中状态值
+            if (this.checked) {
+                is_show = 1;//选中状态值
+            }
+            $.ajax({
+                url: "{:url('batch_post')}",
+                type: "POST",
+                data: {id: id, is_show: is_show},
+                success: function (res) {
+                    //console.log(res);
+                    if (res.code == 1) {
+                        layer.msg(res.msg, {icon: 1});
+                    } else {
+                        layer.msg(res.msg, {icon: 7});
+                    }
+                }
+            });
+        });
+
+
+    });
+</script>

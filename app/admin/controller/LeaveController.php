@@ -60,6 +60,10 @@ class LeaveController extends BaseController
                     if ($user_info['avatar']) $user_info['avatar'] = cmf_get_asset_url($user_info['avatar']);
                     $item['user_info'] = $user_info;
                 }
+
+                //处理多图
+                if ($item['image']) $item['images'] = $this->getParams($item['image']);
+
                 return $item;
             });
 

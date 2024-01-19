@@ -19,15 +19,11 @@ class AdminIndexController extends PluginAdminBaseController
         /*根据自身需求配置参数分组*/
         $this->group = [
             100 => "系统管理",
-            200 => "平台规则管理",
-            300 => "协议管理",
         ];
 
         if ($CUSTODIAN_SIR) {
             $this->group = [
                 100    => "系统管理",
-                200    => "平台规则管理",
-                300    => "协议管理",
                 999999 => "私有配置",
             ];
         }

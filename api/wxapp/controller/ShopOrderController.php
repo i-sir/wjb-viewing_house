@@ -189,6 +189,9 @@ class ShopOrderController extends AuthController
         $result = $ShopOrderInit->get_find($where);
         if (empty($result)) $this->error('暂无数据');
 
+        //订单自动取消倒计时
+        $result['auto_cancel_second'] = $result['auto_cancel_time'] - time();
+
 
         $this->success("详情数据", $result);
     }
@@ -425,37 +428,40 @@ class ShopOrderController extends AuthController
                 //if ($sku_info['stock'] < $val['count']) $this->error('库存不足请重试!');
 
 
-                $goods_amount += round($sku_info['price'] * $val['count'], 2);//商品金额
+                $goods_amount += $sku_info['price'] * $val['count'];//商品金额
             }
 
 
             //订单总金额,实际支付金额+优惠金额+运费金额
-            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
+            $total_amount = $goods_amount + $coupon_amount + $freight_amount;
         } else {
             //单独购买
             $sku_info = $SkuModel->where('id', '=', $params['sku_id'])->find();
             //if ($sku_info['stock'] < $params['count']) $this->error('库存不足请重试!');
 
 
-            $goods_amount += round($sku_info['price'] * $params['count'], 2);//商品金额
-            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2); //订单总金额,实际支付金额+优惠金额+运费金额
+            $goods_amount += $sku_info['price'] * $params['count'];//商品金额
+            $total_amount = $goods_amount + $coupon_amount + $freight_amount; //订单总金额,实际支付金额+优惠金额+运费金额
         }
 
 
         $amount                   = round($goods_amount + $freight_amount, 2); //实际支付金额=商品金额+运费金额
         $result['amount']         = $amount;//实际支付金额
-        $result['freight_amount'] = $freight_amount;//运费
-        $result['goods_amount']   = $goods_amount;//商品金额
-        $result['coupon_amount']  = $coupon_amount;//优惠金额
-        $result['total_amount']   = $total_amount;//订单总金额,实际支付金额+优惠金额+运费金额
+        $result['freight_amount'] = round($freight_amount, 2);//运费
+        $result['goods_amount']   = round($goods_amount, 2);//商品金额
+        $result['coupon_amount']  = round($coupon_amount, 2);//优惠金额
+        $result['total_amount']   = round($total_amount, 2);//订单总金额,实际支付金额+优惠金额+运费金额
 
 
         //最低消费金额/如不满收取运费
-        $minimum_consumption = cmf_config('minimum_consumption');
+        $minimum_consumption = cmf_config('minimum_consumption') * 1;//转数字
+
+        //运费价格
+        $freight_price = cmf_config('freight_price') * 1;//转数字
         if ($minimum_consumption > $amount) {
-            $result['amount']         = $amount + $minimum_consumption;//实际支付金额
-            $result['freight_amount'] = $minimum_consumption;//不满足最低消费金额,算入运费中
-            $result['total_amount']   = $minimum_consumption;//总金额为最低消费金额
+            $result['amount']         = round($amount + $freight_price, 2);//实际支付金额
+            $result['freight_amount'] = round($freight_price, 2);//不满足最低消费金额,算入运费中
+            $result['total_amount']   = round($amount + $freight_price, 2);//总金额为最低消费金额
         }
 
 
@@ -670,12 +676,12 @@ class ShopOrderController extends AuthController
 
                 $goods_name .= $goods_info['goods_name'] . '/';
                 //商品金额
-                $goods_amount += round($sku_info['price'] * $val['count'], 2);
+                $goods_amount += $sku_info['price'] * $val['count'];
             }
 
 
             //订单总金额,商品金额+优惠金额+运费金额
-            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
+            $total_amount = $goods_amount + $coupon_amount + $freight_amount;
 
             //插入订单详情
             $ShopOrderDetailModel->strict(false)->insertAll($order_detail);
@@ -716,26 +722,31 @@ class ShopOrderController extends AuthController
 
             $goods_name = $goods_info['goods_name'];
             //商品金额
-            $goods_amount += round($sku_info['price'] * $params['count'], 2);
+            $goods_amount += $sku_info['price'] * $params['count'];
             //订单总金额,商品金额+优惠金额+运费金额
-            $total_amount = round($goods_amount + $coupon_amount + $freight_amount, 2);
+            $total_amount = $goods_amount + $coupon_amount + $freight_amount;
         }
 
-        $params['goods_name']     = $goods_name;//用于模糊查询
+
+        //处理价格
+        $params['goods_name']     = round($goods_name, 2);//用于模糊查询
         $amount                   = round($goods_amount + $freight_amount, 2);//实际支付金额=商品金额+运费金额
-        $params['amount']         = $amount;//实际支付金额
-        $params['freight_amount'] = $freight_amount;//运费
-        $params['goods_amount']   = $goods_amount;//商品金额
-        $params['coupon_amount']  = $coupon_amount;//优惠金额
-        $params['total_amount']   = $total_amount;//订单总金额,实际支付金额+优惠金额+运费金额
+        $params['amount']         = round($amount, 2);//实际支付金额
+        $params['freight_amount'] = round($freight_amount, 2);//运费
+        $params['goods_amount']   = round($goods_amount, 2);//商品金额
+        $params['coupon_amount']  = round($coupon_amount, 2);//优惠金额
+        $params['total_amount']   = round($total_amount, 2);//订单总金额,实际支付金额+优惠金额+运费金额
 
 
         //最低消费金额/如不满收取运费
-        $minimum_consumption = cmf_config('minimum_consumption');
+        $minimum_consumption = cmf_config('minimum_consumption') * 1;//转数字
+
+        //运费价格
+        $freight_price = cmf_config('freight_price') * 1;//转数字
         if ($minimum_consumption > $amount) {
-            $params['amount']         = $amount + $minimum_consumption;//实际支付金额
-            $params['freight_amount'] = $minimum_consumption;//不满足最低消费金额,算入运费中
-            $params['total_amount']   = $minimum_consumption;//总金额为最低消费金额
+            $result['amount']         = round($amount + $freight_price, 2);//实际支付金额
+            $result['freight_amount'] = round($freight_price, 2);//不满足最低消费金额,算入运费中
+            $result['total_amount']   = round($amount + $freight_price, 2);//总金额为最低消费金额
         }
 
 

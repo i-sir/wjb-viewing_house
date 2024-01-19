@@ -73,7 +73,12 @@ class LeaveController extends AuthController
         $params                = $this->request->param();
         $params['user_id']     = $this->user_id;
         $params['create_time'] = time();
-        $result                = Db::name('leave')->strict(false)->insert($params);
+
+        //处理多图
+        if (!empty($params['image'])) $params['image'] = $this->setParams($params['image']);
+ 
+
+        $result = Db::name('leave')->strict(false)->insert($params);
         $this->success('成功', $result);
     }
 

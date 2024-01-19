@@ -38,11 +38,13 @@
                     </td>
                     <td>{$vo.content}</td>
                     <td>
-                        <if condition="!empty($vo.image)">
-                            <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.image)}');">
-                                <img src="{:cmf_get_image_preview_url($vo.image)}"
-                                     style="width:40px;height:40px; ">
-                            </a>
+                        <if condition="!empty($vo.images)">
+                            <foreach name="vo.images" item="value">
+                                <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($value)}');">
+                                    <img src="{:cmf_get_image_preview_url($value)}"
+                                         style="width:40px;height:40px; ">
+                                </a>
+                            </foreach>
                         </if>
                     </td>
 

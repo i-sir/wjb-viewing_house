@@ -39,6 +39,7 @@
                 <th style="width: 60px">手机号</th>
                 <!--                <th style="width: 60px">余额</th>-->
                 <!--                <th style="width: 60px">积分</th>-->
+                <th style="width: 60px">管理员订单</th>
                 <th style="width: 60px">创建时间</th>
 
                 <th style="width: 160px">操作</th>
@@ -62,6 +63,17 @@
                     <td>{$vo.phone}</td>
                     <!--                    <td>{$vo.balance}</td>-->
                     <!--                    <td>{$vo.jifen}</td>-->
+                    <td>
+                        <!--推荐-->
+                        <!--开关 class加上 layui-form  -->
+                        <div class="layui-form">
+                            <input type="checkbox" lay-skin="switch" lay-text="是|否" lay-filter="is_admin"
+                                   name="is_admin"
+                                   value="{$vo.id}"
+                            <if condition="$vo.is_admin == 1">checked</if>
+                            >
+                        </div>
+                    </td>
                     <td>{$vo.create_time|date='Y-m-d H:i:s'}</td>
 
                     <td>
@@ -118,3 +130,32 @@
     }
 </script>
 
+<script>
+    layui.use(['layer', 'form', 'slider'], function () {
+        var layer = layui.layer, form = layui.form;
+
+
+        form.on('switch(is_admin)', function (data) {
+            var id = data.value;
+            var is_admin = 2;//未选中状态值
+            if (this.checked) {
+                is_admin = 1;//选中状态值
+            }
+            $.ajax({
+                url: "{:url('batch_post')}",
+                type: "POST",
+                data: {id: id, is_admin: is_admin},
+                success: function (res) {
+                    //console.log(res);
+                    if (res.code == 1) {
+                        layer.msg(res.msg, {icon: 1});
+                    } else {
+                        layer.msg(res.msg, {icon: 7});
+                    }
+                }
+            });
+        });
+
+
+    });
+</script>

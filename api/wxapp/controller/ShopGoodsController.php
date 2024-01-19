@@ -49,6 +49,7 @@ class ShopGoodsController extends AuthController
         $this->success('商品管理-接口请求成功');
     }
 
+
     /**
      * 商品分类管理
      * @OA\Post(
@@ -84,6 +85,7 @@ class ShopGoodsController extends AuthController
         $where[] = ['id', '>', 0];
         if ($params["parent_id"]) $where[] = ["parent_id", "=", $params["parent_id"]];
         if (empty($params["parent_id"])) $where[] = ["parent_id", "=", 0];
+        $where[] = ['is_show', '=', 1];
 
 
         $result = $ShopGoodsClassInit->get_list($where, "list_order,id desc", $params);
@@ -91,6 +93,7 @@ class ShopGoodsController extends AuthController
 
         $this->success("请求成功!", $result);
     }
+
 
     /**
      * 商品管理 列表
