@@ -278,7 +278,7 @@ class ShopOrderController extends AuthController
         $map[]  = ['lng', 'between', [$minLng, $maxLng]];
         $map[]  = ['lat', 'between', [$minLat, $maxLat]];
         $result = $ShopModel->field($field)->order('distance')->where($map)->find();
-        if (empty($result)) $this->error("暂无数据!");
+        if (empty($result)) $this->error("暂无数据!!!");
 
         //显示距离/km
         if (empty($result['distance'])) $result['distance'] = '0km';

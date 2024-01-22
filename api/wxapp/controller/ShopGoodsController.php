@@ -165,6 +165,7 @@ class ShopGoodsController extends AuthController
         if ($params["keyword"]) $where[] = ["goods_name|description", "like", "%{$params['keyword']}%"];
         if ($params["status"]) $where[] = ["status", "=", $params["status"]];
         if ($params["class_id"]) $where[] = ["search_class_id", "=", $params["class_id"]];
+        $where[] = ['is_show', '=', 1];
 
         //查询数据
         $result = $ShopGoodsInit->get_list_paginate($where, $params);

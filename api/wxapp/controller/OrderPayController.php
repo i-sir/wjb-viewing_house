@@ -139,7 +139,7 @@ class OrderPayController extends AuthController
 
             //更改支付记录状态
             $pay_update = [
-                'trade_num'   => '41000' . cmf_order_sn(9),
+                'trade_num'   => '442000' . cmf_order_sn(9),
                 'status'      => 2,
                 'pay_type'    => $params['pay_type'],
                 'pay_time'    => time(),

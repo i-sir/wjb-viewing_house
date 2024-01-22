@@ -88,8 +88,10 @@
 
                             <span style="margin-left: 1%;">
                              用户:
-                            <img class="layui-circle" src="{$vo.user_info.avatar}" width="20"
-                                 height="20">
+                            <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.user_info.avatar)}');">
+                                <img class="layui-circle" src="{$vo.user_info.avatar}" width="20"
+                                     height="20">
+                            </a>
                             </span>
                             <span ondblclick="copyContent('{$vo.user_info.openid}')">
                                 (ID:{$vo.user_id}) {$vo.user_info.nickname}
@@ -104,8 +106,10 @@
 
                             <span style="margin-left: 1%;">
                                 店铺:
+                               <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($vo.shop_info.logo_image)}');">
                                 <img class="layui-circle" src="{$vo.shop_info.logo_image}" width="20"
                                      height="20">
+                               </a>
                                 <span style="margin-right: 10px;">(ID:{$vo.shop_id}) {$vo.shop_info.name}-{$vo.shop_info.phone}</span>
                             </span>
 
@@ -121,9 +125,11 @@
                                             <!--id隐藏了,这里为60%-->
                                             <td width="60%">
                                                 <div class="img">
-                                                    <img class="img-rounded"
-                                                         src="{:cmf_get_image_preview_url($goods.image)}" alt=""
-                                                         width="70" height="70">
+                                                    <a href="javascript:imagePreviewDialog('{:cmf_get_image_preview_url($goods.image)}');">
+                                                        <img class="img-rounded"
+                                                             src="{:cmf_get_image_preview_url($goods.image)}" alt=""
+                                                             width="70" height="70">
+                                                    </a>
                                                 </div>
                                                 <div class="title">
                                                     {$goods.goods_name}
@@ -211,6 +217,8 @@
     </div>
     <div class="pagination"></div>
 </div>
+
+<script src="__STATIC__/js/admin.js"></script>
 
 <script>
     layui.use(function () {

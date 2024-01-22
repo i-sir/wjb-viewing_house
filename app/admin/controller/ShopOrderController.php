@@ -22,6 +22,7 @@ namespace app\admin\controller;
  */
 
 
+use api\wxapp\controller\WeChatController;
 use think\facade\Cache;
 use think\facade\Db;
 
@@ -258,7 +259,7 @@ class ShopOrderController extends BaseController
         //$express_info = Db::name('express')->find($params['exp_id']);
 
         //更改订单信息
-//        $params['exp_name']  = $express_info['name'];//快递名称
+        //        $params['exp_name']  = $express_info['name'];//快递名称
         $params['status']    = 4;
         $params['send_time'] = time();
         $ShopOrderInit->edit_post($params);
@@ -272,6 +273,18 @@ class ShopOrderController extends BaseController
         //            $res    = $WeChat->uploadShippingInfo($info['pay_order_num'], $openid, '订单发货', 1, $express_info['abbr'], $exp_num, $phone);
         //            if ($res['code'] != 1) Log::write('uploadShippingInfo-' . $res['msg'], $info['pay_order_num']);
         //        }
+
+
+        // 发送订阅消息
+        $WeChat     = new WeChatController();
+        $templateId = 'Qq8AdEvte8s_HjfedaH3SBf8Yq9-SAkEr7-am3Vm8Hk';
+        $send_date  = [
+            'character_string1' => ['value' => $info['order_num']],
+            'time2'             => ['value' => date('Y-m-d H:i:s', $info['create_time'])],
+            'thing3'            => ['value' => '订单配送中'],
+        ];
+        $result     = $WeChat->sendSubscribeMessage($info['openid'], $templateId, $send_date);
+
 
         $this->success('发货成功');
     }

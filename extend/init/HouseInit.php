@@ -16,6 +16,7 @@ namespace init;
  * )
  */
 
+use api\wxapp\controller\WeChatController;
 use think\facade\Db;
 
 
@@ -253,7 +254,7 @@ class HouseInit extends Base
      */
     public function admin_edit_post($params = [])
     {
-        $result = false;
+        $result     = false;
 
         //处理共同数据
         if ($params['images']) $params['images'] = $this->setParams($params['images']);

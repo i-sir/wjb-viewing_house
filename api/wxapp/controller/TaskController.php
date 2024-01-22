@@ -35,6 +35,9 @@ class TaskController
         $task = new \init\TaskInit();
         //$task->operation_vip();//处理vip
         $task->operation_cancel_order();//处理订单,取消订单
+        $task->operation_send_order();//定时发货,通知微信用户
+        $task->operation_send_house();//新房源通知用户
+        $task->operation_send_goods();//新商品通知用户
 
 
         echo("定时任务,执行成功\n" . cmf_random_string(40, 3) . "\n" . date('Y-m-d H:i:s') . "\n\n\n");
