@@ -389,20 +389,16 @@ class ShopGoodsController extends BaseController
             //            $params['goods_name'] = $goods_info['goods_name'];
 
 
-            if (empty($params['lv1'])) {
-                //删除所有规格
-                $map   = [];
-                $map[] = ['goods_id', '=', $goods_id];
-                $SkuModel->where($map)->save(['status' => 0]);
-                $AttrModel->where($map)->save(['status' => 0]);
-                $AttrValueModel->where($map)->save(['status' => 0]);
+            //首先将所有规格状态改为0
+            $map   = [];
+            $map[] = ['goods_id', '=', $goods_id];
+            $SkuModel->where($map)->save(['status' => 0]);
+            $AttrModel->where($map)->save(['status' => 0]);
+            $AttrValueModel->where($map)->save(['status' => 0]);
+            //删除所有规格
+            if (empty($params['lv1'])) $this->success('保存成功');
 
-                // $SkuModel->where(['goods_id' => $goods_id])->delete();
-                // $AttrModel->where(['goods_id' => $goods_id])->delete();
-                // $AttrValueModel->where(['goods_id' => $goods_id])->delete();
 
-                $this->success('保存成功');
-            }
             $lv1 = $params['lv1'];
 
             unset($params['goods_id'], $params['lv2'], $params['lv1']);
@@ -441,13 +437,7 @@ class ShopGoodsController extends BaseController
                 //有规格
                 //插入规格 规格值
                 //插入sku
-                $SkuModel->where($map)->save(['status' => 0]);
-                $AttrModel->where($map)->save(['status' => 0]);
-                $AttrValueModel->where($map)->save(['status' => 0]);
 
-                // $SkuModel->where(['goods_id' => $goods_id])->delete();
-                // $AttrModel->where(['goods_id' => $goods_id])->delete();
-                // $AttrValueModel->where(['goods_id' => $goods_id])->delete();
                 foreach ($attr as $key => $value) {
                     $sku_id = $value['sku_id'];
                     if (empty($sku_id)) {
