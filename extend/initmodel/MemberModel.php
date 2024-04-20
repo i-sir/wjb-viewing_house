@@ -38,7 +38,7 @@ class MemberModel extends Model
      * @param $remark     管理员备注
      * @param $order_id   订单id
      * @param $order_num  订单单号
-     * @param $order_type 订单类型   100后台操作 20充值余额
+     * @param $order_type 订单类型   100后台操作 20充值余额   50用户取消订单
      * @return void
      * @throws \think\db\exception\DbException
      */

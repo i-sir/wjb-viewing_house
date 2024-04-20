@@ -55,6 +55,23 @@ class TaskInit
 
     }
 
+    /**
+     * 完成订单
+     */
+    public function operation_accomplish_order()
+    {
+        $ShopOrderModel = new \initmodel\ShopOrderModel();//订单管理
+        $map            = [];
+        $map[]          = ['auto_accomplish_time', '<', time()];
+        $map[]          = ['status', '=', 4];
+        $ShopOrderModel->where($map)->update([
+            'status'          => 8,
+            'accomplish_time' => time(),
+        ]);
+
+        echo("完成订单,执行成功\n" . cmf_random_string(40, 3) . "\n" . date('Y-m-d H:i:s') . "\n");
+    }
+
 
     /**
      * 通知发货

@@ -19,6 +19,8 @@ namespace api\wxapp\controller;
  */
 
 
+use initmodel\MemberModel;
+use plugins\weipay\lib\PayController;
 use think\facade\Db;
 use think\facade\Log;
 use think\facade\Cache;
@@ -828,6 +830,33 @@ class ShopOrderController extends AuthController
         $order_detail = $ShopOrderDetailModel->where('order_num', '=', $params['order_num'])->select();
         foreach ($order_detail as $k => $v) {
             $StockInit->inc_stock($v['sku_id'], $v['count'], $v['goods_id']);
+        }
+
+
+        //退款
+        if ($order['pay_time'] > 1) {
+            if ($order['pay_type'] == 1) {
+                //微信支付
+                $Pay           = new PayController();
+                $OrderPayModel = new \initmodel\OrderPayModel();//支付表
+
+                //查出已支付订单
+                $map       = [];
+                $map[]     = ['order_num', '=', $order['order_num']];
+                $map[]     = ['order_type', '=', 1];
+                $map[]     = ['pay_type', '=', 1];
+                $map[]     = ['status', '=', 2];
+                $order_num = $OrderPayModel->where($map)->value('pay_num');
+                $amount    = $order['amount'];
+                //退款操作
+                $res = $Pay->wx_pay_refund($order_num, $amount);
+                if ($res['code'] != 1) $this->error($res['msg']);
+            }
+            if ($order['pay_type'] == 2) {
+                //余额支付
+                $remark = "操作人[{$order['user_id']}];操作说明[用户取消订单];操作类型[取消订单增加余额];";//管理备注
+                MemberModel::inc_balance($order['user_id'], $order['amount'], '订单取消', $remark, $order['id'], $order['order_num'], 50);
+            }
         }
 
 

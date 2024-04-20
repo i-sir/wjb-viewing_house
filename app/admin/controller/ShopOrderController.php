@@ -262,6 +262,12 @@ class ShopOrderController extends BaseController
         //        $params['exp_name']  = $express_info['name'];//快递名称
         $params['status']    = 4;
         $params['send_time'] = time();
+
+
+        //自动收货时间
+        $automatic_receipt              = cmf_config('automatic_receipt');
+        $params['auto_accomplish_time'] = time() + $automatic_receipt * 86400;
+
         $ShopOrderInit->edit_post($params);
 
 
