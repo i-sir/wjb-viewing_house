@@ -2,7 +2,6 @@
 
 $file = dirname(dirname(__FILE__));
 
-
 class Env
 {
     const ENV_PREFIX = 'PHP_';
@@ -10,13 +9,13 @@ class Env
     /**
      * 加载配置文件
      * @access public
-     * @param string $filePath 配置文件路径  - php7+以上加string
-     * @return void - php7+才支持
+     * @param string $filePath 配置文件路径（php7+以上需加上 string 类型标注）
+     * @return void（php7+才支持）
      */
     public static function loadFile($filePath)//:void
     {
         if (!file_exists($filePath)) throw new \Exception('配置文件' . $filePath . '不存在');
-        //返回二位数组
+        // 返回二位数组
         $env = parse_ini_file($filePath, true);
         foreach ($env as $key => $val) {
             $prefix = static::ENV_PREFIX . strtoupper($key);
@@ -34,7 +33,7 @@ class Env
     /**
      * 获取环境变量值
      * @access public
-     * @param string $name 环境变量名（支持二级 . 号分割）
+     * @param string $name    环境变量名（支持二级. 号分割）
      * @param string $default 默认值
      * @return mixed
      */
@@ -52,8 +51,6 @@ class Env
         }
         return $default;
     }
-
-
 }
 
 Env::loadFile("../.env"); /*调用配置文件*/
@@ -63,9 +60,16 @@ $DB_USER = Env::get('database.username');
 $DB_PASS = Env::get('database.password');
 $DB_NAME = Env::get('database.database');
 
-
 $con = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
 
+
+// 表结构单独导出的数组
+$tablesForStructureOnly = ['cmf_base_admin_log', 'cmf_asset', 'cmf_base_test', 'cmf_admin_log', 'cmf_test'];
+// 注释：这个数组包含需要单独导出表结构而不导出数据的表名。
+
+// 不导出的表名数组
+$tablesToExclude = ['cmf_region', 'cmf_area'];
+// 注释：这个数组包含不需要导出的表名。
 
 $tables = array();
 
@@ -77,9 +81,10 @@ while ($row = mysqli_fetch_row($result)) {
 $return = '';
 
 foreach ($tables as $table) {
-
-    if (!in_array($table, ['cmf_region', 'cmf_admin_log', 'cmf_area', 'cmf_asset', 'cmf_git'])) {
-
+    if (in_array($table, $tablesForStructureOnly)) {
+        $row2   = mysqli_fetch_row(mysqli_query($con, 'SHOW CREATE TABLE ' . $table));
+        $return .= $row2[1] . ";\n\n";
+    } elseif (!in_array($table, $tablesToExclude)) {
         $result     = mysqli_query($con, "SELECT * FROM " . $table);
         $num_fields = mysqli_num_fields($result);
 
@@ -105,25 +110,22 @@ foreach ($tables as $table) {
             }
         }
         $return .= "\n\n\n";
-
     }
 }
 
 mkdirs('../db/system/' . date('Y-m'));
 
-//sql文件
+// sql 文件
 $file_sql = date('Y-m') . '/' . date('Ymd') . '-' . md5(createRandomStr() . time()) . '.sql';
 $sql      = '../db/system/' . $file_sql;
 
-//缓存文件
+// 缓存文件
 $cache_file_sql = $file . '/db/system/' . $file_sql;
 $cache_file     = $file . '/db/db.txt';
 
-
-//导出数据
+// 导出数据
 $handle = fopen($sql, 'w+');
 fwrite($handle, $return);
-
 
 /**
  * 处理压缩包
@@ -140,23 +142,20 @@ $zip->addFile($cache_file_sql, basename($cache_file_sql));
 // 关闭压缩包
 $zip->close();
 
-
-//运行缓存
+// 运行缓存
 $cache = fopen($cache_file, 'w+');
 fwrite($cache, $filename);
-
 
 fclose($handle);
 fclose($cache);
 
-unlink($cache_file_sql);//删除sql  保存zip
+unlink($cache_file_sql);//删除 sql 保存 zip
 
 echo "\n" . "数据库备份成功" . date('Y-m-d H:i:s') . "\n" . "\n" . "\n";
 
-
 /**
  * 检测文件夹是否存在
- * @param $dir 文件地址
+ * @param $dir  文件地址
  * @param $mode 权限
  * @return bool
  */
@@ -169,11 +168,10 @@ function mkdirs($dir, $mode = 0777)
     return @mkdir($dir, $mode);
 }
 
-
-//生成随机数
+// 生成随机数
 function createRandomStr($length = 8)
 {
-    $str    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';//62个字符
+    $str    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';//62 个字符
     $strlen = 62;
     while ($length > $strlen) {
         $str    .= $str;
