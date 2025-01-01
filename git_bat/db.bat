@@ -35,11 +35,7 @@ git add .
 git commit -m "数据库备份  [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]"
 git push origin master
 
-if %errorlevel% neq 0 (  
-    echo 提交失败请查看错误原因
-    pause
-) 
-
+ 
 
 ::换行空白符
 @echo ^.
