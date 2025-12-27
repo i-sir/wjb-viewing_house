@@ -1,9 +1,14 @@
 @echo off
-::目前目录根目录中/git_bat 所以要(两个点) "%~dp0.."或"../public" 返回根目录            
+:: 关键修复1：设置UTF-8编码，避免中文乱码和特殊字符异常
+chcp 65001 >nul
 
+:: 关键修复2：统一且健壮地获取带时分秒的标准时间（兼容所有系统，无格式错乱）
+:: 添加 delims= 取消默认空格分隔符，完整获取带空格的时间字符串
+for /f "delims=" %%T in ('powershell -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"') do set "NOW=%%T"
 
-:: 获取当前脚本的路径
-cd ..
+:: 关键修复3：移除冗余的 cd .. ，统一使用健壮的目录切换命令进入项目根目录
+:: %~dp0 是脚本所在目录，.. 表示上一级（项目根目录），/d 确保跨盘符切换生效
+cd /d "%~dp0.."
 
 @echo ^.
 @echo ^..
@@ -13,7 +18,8 @@ cd ..
 @echo ^......
 @echo ^.......
 @echo ^........
-@echo 开始提交   %CD%    [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]
+:: 使用标准化的 NOW 变量，避免 date/time 变量的兼容性问题
+echo begin   %CD%    [%NOW%]
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -22,25 +28,18 @@ cd ..
 @echo ^..
 @echo ^.
 
-
-::进入根目录 ,提交代码
-cd /d %~dp0..
-
-
-::git提交代码
+:: git提交代码（使用标准化时间变量，提交信息更统一）
 git add . 
-git commit -m "提交   [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]"
+git commit -m "update   [%NOW%]"
 git push origin master
 
-
-::错误提示一下,不会继续执行
-if %errorlevel% neq 0 (  
+:: 关键修复4：优化错误判断，添加引号提升健壮性，避免变量为空时出错
+if "%errorlevel%" neq "0" (  
     echo 提交失败请查看错误原因
     pause
 ) 
 
-
-::换行空白符
+:: 换行空白符
 @echo ^.
 @echo ^..
 @echo ^...
@@ -49,8 +48,8 @@ if %errorlevel% neq 0 (
 @echo ^......
 @echo ^.......
 @echo ^........
-::展示根目录
-@echo 已执行完成 %CD%
+:: 展示根目录
+@echo success %CD%
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -59,7 +58,5 @@ if %errorlevel% neq 0 (
 @echo ^..
 @echo ^.
 
-
-
-::三秒后关闭
+:: 三秒后关闭
 timeout /t 3 > nul

@@ -1,10 +1,14 @@
 @echo off
-::目前目录根目录中/git_bat 所以要(两个点) "%~dp0.."或"../public" 返回根目录            
+chcp 65001 >nul
 
 
-:: 获取当前脚本的路径  根目录
-cd ..
+:: 关键修复：添加 delims= 取消默认空格分隔符，完整获取带时分秒的时间
+for /f "delims=" %%T in ('powershell -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"') do set "NOW=%%T"
 
+
+
+:: 进入项目根目录（脚本在 git_bat 里，所以 .. 就是项目根）
+cd /d "%~dp0.."
 @echo ^.
 @echo ^..
 @echo ^...
@@ -13,7 +17,7 @@ cd ..
 @echo ^......
 @echo ^.......
 @echo ^........
-@echo 开始提交   %CD%    [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]
+echo begin %CD% [%NOW%]
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -21,15 +25,9 @@ cd ..
 @echo ^...
 @echo ^..
 @echo ^.
-
-::进入根目录 ,提交代码
-cd /d %~dp0..
-git add . 
-git commit -m "提交   [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]"
+git add .
+git commit -m "update [%NOW%]"
 git push origin master
-
-
-::换行空白符
 @echo ^.
 @echo ^..
 @echo ^...
@@ -38,8 +36,7 @@ git push origin master
 @echo ^......
 @echo ^.......
 @echo ^........
-::展示根目录
-@echo 已执行完成 %CD%
+echo success %CD%
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -47,6 +44,4 @@ git push origin master
 @echo ^...
 @echo ^..
 @echo ^.
-
-::一秒后关闭
 timeout /t 1 > nul

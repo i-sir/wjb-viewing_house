@@ -1,11 +1,13 @@
 @echo off
-::目前目录根目录中/git_bat 所以要(两个点) "%~dp0.."或"../public" 返回根目录            
+:: 关键优化1：设置UTF-8编码，避免中文乱码（备份提示、提交信息无乱码）
+chcp 65001 >nul
 
+:: 关键优化2：标准化获取时间，兼容所有系统，避免date/time变量格式错乱
+:: delims= 确保带空格的时间字符串被完整获取
+for /f "delims=" %%T in ('powershell -Command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"') do set "NOW=%%T"
 
-:: 获取当前脚本的路径  根目录 
-::进入public文件夹中,执行db_out.php文件,导出数据库
-cd ../public
-
+:: 关键优化3：使用健壮的路径切换，进入public文件夹（替代原有cd ../public，更可靠）
+cd /d "%~dp0../public"
 
 @echo ^.
 @echo ^..
@@ -15,7 +17,8 @@ cd ../public
 @echo ^......
 @echo ^.......
 @echo ^........
-@echo 开始备份数据库   %CD%    [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]
+:: 使用标准化NOW变量，时间格式统一无异常
+echo begin_db   %CD%    [%NOW%]
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -24,20 +27,17 @@ cd ../public
 @echo ^..
 @echo ^.
 
-
-::执行数据备份
+:: 执行数据备份（保留原有业务逻辑）
 php db_out.php
 
-
-::进入根目录 ,提交代码
-cd /d %~dp0..
+:: 关键优化4：统一且健壮地切换到项目根目录，提交代码
+cd /d "%~dp0.."
 git add . 
-git commit -m "数据库备份  [%date:~0,4%-%date:~5,2%-%date:~8,2%  %time:~0,8%]"
+:: 提交信息使用标准化时间变量，格式统一
+git commit -m "update_db  [%NOW%]"
 git push origin master
 
- 
-
-::换行空白符
+:: 换行空白符
 @echo ^.
 @echo ^..
 @echo ^...
@@ -46,8 +46,8 @@ git push origin master
 @echo ^......
 @echo ^.......
 @echo ^........
-::展示根目录
-@echo 已执行完成 %CD%
+:: 展示根目录
+@echo success_db %CD%
 @echo ^........
 @echo ^......
 @echo ^.....
@@ -56,8 +56,5 @@ git push origin master
 @echo ^..
 @echo ^.
 
-
-::二秒后关闭
+:: 二秒后关闭
 timeout /t 2 > nul
-
-
