@@ -5,6 +5,43 @@
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <title>
         {:cmf_get_option('set_config')['app_name']!=''?cmf_get_option('set_config')['app_name']:'微巨宝后台管理系统'}</title>
+    <script>
+        // 登录页地址栏清理：只删除 /login.html# 后面的 hash 路由，? & 查询参数原样保留
+        (function () {
+            function cleanLoginHash(win) {
+                try {
+                    if (!win || !win.location) return;
+                    var loc = win.location;
+                    var href = loc.href || '';
+                    var hashIndex = href.indexOf('#');
+                    if (hashIndex === -1) return;
+                    // 仅处理登录页：hash 之前须命中 /login，兼容 ?s= 路由与子目录部署
+                    var beforeHash = href.substring(0, hashIndex);
+                    if (!/\/login(?:\.html)?(?:[?&]|$)/i.test(beforeHash)) return;
+                    // 保留 pathname + search，只丢弃 hash
+                    var cleanUrl = (loc.pathname || '/') + (loc.search || '');
+                    if (win.history && win.history.replaceState) {
+                        win.history.replaceState(null, '', cleanUrl);
+                    } else {
+                        win.location.replace(cleanUrl);
+                    }
+                } catch (e) {
+                }
+            }
+            // 多时机清理：同步 + DOM 就绪 + load + hash 变化，应对 hash 被脚本异步追加
+            cleanLoginHash(window);
+            if (document.addEventListener) {
+                document.addEventListener('DOMContentLoaded', function () { cleanLoginHash(window); });
+            }
+            window.addEventListener('load', function () { cleanLoginHash(window); });
+            window.addEventListener('hashchange', function () { cleanLoginHash(window); });
+            // 登录页被 iframe 内嵌时同步清理顶层地址栏（同源才生效）
+            if (window.top !== window) {
+                cleanLoginHash(window.top);
+                window.addEventListener('load', function () { cleanLoginHash(window.top); });
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="__PLUGIN_TMPL__/assets/css/admin_login.css"/>
     <link href="__STATIC__/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <style>
